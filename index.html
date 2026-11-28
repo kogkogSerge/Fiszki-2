@@ -431,6 +431,16 @@ body:has(#sess:not([hidden])) .sky{display:none}
 .back{transform:none!important}
 .face{transition:box-shadow 1.2s ease!important}
 .wrap[data-lean="r"] .face,.wrap[data-lean="l"] .face{transition:box-shadow .12s ease,border-color .12s ease!important}
+
+/* home-screen app (iOS standalone, translucent status bar): the page box is short by the status-bar height,
+   so stretch it to the real screen bottom, and let lists scroll under the home indicator instead of being cut above it */
+@media (display-mode: standalone){
+  html{background:var(--bg)}
+  html,body{bottom:auto!important;height:calc(100% + env(safe-area-inset-top,0px))!important}
+  #app{padding-bottom:0}
+  .scroll{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
+  #sess .stage{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
