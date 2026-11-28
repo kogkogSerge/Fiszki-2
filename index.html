@@ -436,7 +436,7 @@ body:has(#sess:not([hidden])) .sky{display:none}
    so stretch it to the real screen bottom, and let lists scroll under the home indicator instead of being cut above it */
 @media (display-mode: standalone){
   html{background:var(--bg)}
-  html,body{bottom:auto!important;height:var(--appH,100%)!important}
+  html,body{position:static!important;height:100%!important;min-height:100%;overflow:hidden}
   #app{padding-bottom:0}
   .scroll{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
   #sess .stage{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
@@ -1920,13 +1920,6 @@ $('modeW').onclick=()=>{if(S.mode!=='w')SFX.tap();S.mode='w';save();renderHome()
 $('modeP').onclick=()=>{if(S.mode!=='p')SFX.tap();S.mode='p';save();renderHome();};
 
 
-/* home-screen app on iOS: the page box can come out shorter than the screen (and shrink again after returning to the app),
-   so pin it to the real screen height and re-pin it whenever the app comes back */
-(function(){const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(!sa)return;
-  const fit=()=>{const portrait=innerHeight>=innerWidth,h=portrait?Math.max(screen.height,screen.width):Math.min(screen.height,screen.width);
-    document.documentElement.style.setProperty('--appH',Math.max(h,innerHeight)+'px');window.scrollTo(0,0);};
-  fit();['resize','orientationchange','pageshow','focus'].forEach(ev=>addEventListener(ev,()=>{fit();setTimeout(fit,300);}));
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){fit();setTimeout(fit,300);setTimeout(fit,1000);}});})();
 function isDark(){return S.theme?S.theme==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);}
 function applyTheme(){const r=document.documentElement;if(S.theme)r.setAttribute('data-theme',S.theme);else r.removeAttribute('data-theme');
   const d=isDark();r.classList.toggle('isdark',d);document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.content=d?'#0d0d24':'#EDEFF3';if(S.theme)m.removeAttribute('media');});}
