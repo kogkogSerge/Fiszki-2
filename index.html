@@ -2274,7 +2274,7 @@ function endPtr(e,cancel){
   const onCard=downTarget&&downTarget.closest&&downTarget.closest('#wrap');if(!onCard)return;
   if(state==='front'&&downTarget.closest('#hintBtn')){restartAnim($('hintBtn'),'tapped');onMid();return;}
   if(state==='front')flip(false);
-  else if(downTarget&&downTarget.closest&&downTarget.closest('.ex')){if(cur&&cur.exs.length>1){stepEx();clearInterval(exTimer);exTimer=setInterval(stepEx,EX_MS);SFX.tap();}}
+  else if((()=>{const ex=document.querySelector('#back .ex');if(!ex||ex.hidden||!ex.offsetParent)return false;return py>=ex.getBoundingClientRect().top-6;})()){if(cur&&cur.exs.length>1){stepEx();clearInterval(exTimer);exTimer=setInterval(stepEx,EX_MS);SFX.tap();}}
   else play(cur.c.alts[0]);
 }
 stage.addEventListener('pointerup',e=>endPtr(e,false));
