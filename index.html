@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fiszki B1">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1843,7 +1843,7 @@ function restartAnim(el,cls){if(RM||!el)return;el.classList.remove(cls);void el.
   if(cls==='enter'||cls==='lift')el.addEventListener('animationend',function f(e){if(e.target!==el)return;el.classList.remove(cls);el.removeEventListener('animationend',f);});}
 
 /* ================= SCREENS ================= */
-function show(id){if(id!=='done')stopRain();['home','sess','done','list'].forEach(s=>{const el=$(s),on=s===id,was=!el.hidden;el.hidden=!on;if(on&&!was)restartAnim(el,'enter');});}
+function show(id){if(id!=='done')stopRain();setTimeout(()=>{try{syncBar()}catch(e){}},0);['home','sess','done','list'].forEach(s=>{const el=$(s),on=s===id,was=!el.hidden;el.hidden=!on;if(on&&!was)restartAnim(el,'enter');});}
 
 /* ---------- home ---------- */
 const MIX=20;
@@ -1920,9 +1920,17 @@ $('modeW').onclick=()=>{if(S.mode!=='w')SFX.tap();S.mode='w';save();renderHome()
 $('modeP').onclick=()=>{if(S.mode!=='p')SFX.tap();S.mode='p';save();renderHome();};
 
 
+
+/* home-screen app only: tint the iPhone status bar to roughly match the screen below it (never inside Claude) */
+const STANDALONE=!!((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone);
+let barHue=null;
+function syncBar(){if(!STANDALONE)return;let m=document.querySelector('meta[name="theme-color"]');
+  if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);}
+  const d=isDark(),inTopic=barHue!=null&&(!$('sess').hidden||!$('done').hidden);
+  m.content=inTopic?(d?`hsl(${barHue} 35% 14%)`:`hsl(${barHue} 55% 91%)`):(d?'#19163a':'#EDEFF3');}
 function isDark(){return S.theme?S.theme==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);}
 function applyTheme(){const r=document.documentElement;if(S.theme)r.setAttribute('data-theme',S.theme);else r.removeAttribute('data-theme');
-  const d=isDark();r.classList.toggle('isdark',d);document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.content=d?'#0d0d24':'#EDEFF3';if(S.theme)m.removeAttribute('media');});}
+  const d=isDark();r.classList.toggle('isdark',d);setTimeout(()=>{try{syncBar()}catch(e){}},0);document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.content=d?'#0d0d24':'#EDEFF3';if(S.theme)m.removeAttribute('media');});}
 applyTheme();
 $('themeBtn').onclick=()=>{S.theme=isDark()?'light':'dark';save();applyTheme();SFX.tap();};
 if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyTheme);
@@ -1958,7 +1966,7 @@ const RUN=(()=>{
   function cpsFor(n){const seg=n<6?1:Math.max(2,Math.round(n/5)),a=[];for(let k=1;k<=seg;k++)a.push(Math.round(n*k/seg));return[...new Set(a)];}
   function paint(){segs.forEach(g=>{const f=Math.max(0,Math.min(1,(pos-g.a)/(g.b-g.a)));g.fill.style.width=(f*100)+'%';});}
   function bg(z,instant){
-    const t=ZONES[(base+z)%ZONES.length],old=[...zbg.children];
+    const t=ZONES[(base+z)%ZONES.length],old=[...zbg.children];barHue=t?t.h:null;try{syncBar()}catch(e){}
     if(t){const l=document.createElement('div');l.className='zl';l.style.setProperty('--h',t.h);l.innerHTML='<i></i><i></i><i></i><i></i><i></i>';
       if(instant)l.style.transition='none';zbg.appendChild(l);void l.offsetWidth;l.classList.add('on');}
     old.forEach(o=>{if(instant){o.remove();return;}o.classList.remove('on');setTimeout(()=>o.remove(),2600);});}
