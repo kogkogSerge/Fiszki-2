@@ -17,13 +17,13 @@
 :root{
   /* layout: one-screen phone app. Topic list → one flip card + a 3-button thumb bar (left: miss, middle: hint/listen, right: advance) */
   --bg:#EDEFF3; --surface:#FFFFFF; --ink:#15171C; --muted:rgba(21,23,28,.55); --line:#D9DDE5;
-  --accent:#D0213C; --ok:#1B8A59; --again:#B86E08;
+  --accent:#D0213C; --ok:#17B26A; --again:#F08A24;
   --display:'Geologica',ui-sans-serif,system-ui,sans-serif;
   --body:'Onest',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --shadow:0 1px 0 rgba(21,23,28,.02),0 12px 30px -14px rgba(21,23,28,.11);
   --au1:rgba(120,222,176,.55); --au2:rgba(140,196,255,.55); --au3:rgba(200,176,255,.5); --au4:rgba(255,196,160,.45);
   --gl1:20,165,125; --gl2:70,105,245; --gl3:140,80,235;
-  --okRGB:27,138,89; --againRGB:184,110,8;
+  --okRGB:150,236,188; --againRGB:255,200,150;
   --pri:#15171C; --priInk:#EDEFF3; --sheen:linear-gradient(transparent,transparent); --skyO:0;
   --sep:rgba(0,0,0,.12); --chip:rgba(21,23,28,.06); --track:rgba(21,23,28,.08); --glass:rgba(255,255,255,.7); --faceFill:rgba(255,255,255,.78); --glassLine:rgba(255,255,255,.95); --glassHi:inset 0 1px 0 rgba(255,255,255,.9); --blur:saturate(160%) blur(18px);
   color-scheme:light;
@@ -2232,7 +2232,7 @@ $('voiceBtn').onclick=()=>{S.voice=!S.voice;save();SFX.tap();$('voiceBtn').setAt
 /* tap = перевернуть; смахнуть вправо = знал, влево = не знал (на лицевой стороне влево открывает ответ) */
 let px=0,py=0,dx=0,dy=0,pid=null,drag=false,lastX=0,lastT=0,vx=0,peekT=null,flyY=-12;
 /* while dragging, the whole card fills with green (right) or amber (left) */
-function setTint(d){const a=Math.min(1,Math.max(0,(Math.abs(d)-8)/50))*.26;
+function setTint(d){const a=Math.min(1,Math.max(0,(Math.abs(d)-8)/50))*(document.documentElement.classList.contains('isdark')?.26:.6);
   wrap.style.setProperty('--tint',a>0?`rgba(var(${d>0?'--okRGB':'--againRGB'}),${a.toFixed(3)})`:'transparent');}
 function snapBack(){wrap.style.transition='transform .36s cubic-bezier(.2,1.5,.4,1)';wrap.style.transform='';wrap.dataset.lean='';setTint(0);}
 function placePeek(p){try{const par=p.offsetParent||p.parentElement,pr=par.getBoundingClientRect(),bar=document.querySelector('#sess .gbar')||document.querySelector('#sess .sbar'),bb=bar?bar.getBoundingClientRect().bottom:pr.top,w=$('wrap'),wp=w.offsetParent,ct=(wp?wp.getBoundingClientRect().top+w.offsetTop:w.getBoundingClientRect().top),h=p.offsetHeight||40,want=(bb+ct)/2-h/2;p.style.top='0px';const r0=p.getBoundingClientRect().top-parseFloat(getComputedStyle(p).transform.split(',')[5]||0);p.style.top=Math.max(0,want-r0)+'px';}catch(e){}}
