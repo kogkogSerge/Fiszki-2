@@ -10,6 +10,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fiszki B1">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>/* home-screen app only: one calm status-bar colour that sits well with every topic */
+(function(){try{if(!((matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone))return;
+var t=null;try{t=(JSON.parse(localStorage.getItem('fiszki-b1-v1')||'{}')||{}).theme}catch(e){}
+var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+var m=document.createElement('meta');m.name='theme-color';m.content=d?'#1d1838':'#E9E6F2';document.head.appendChild(m);}catch(e){}})();</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1927,7 +1933,7 @@ let barHue=null;
 function syncBar(){if(!STANDALONE)return;let m=document.querySelector('meta[name="theme-color"]');
   if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);}
   const d=isDark(),inTopic=barHue!=null&&(!$('sess').hidden||!$('done').hidden);
-  m.content=inTopic?(d?`hsl(${barHue} 35% 14%)`:`hsl(${barHue} 55% 91%)`):(d?'#19163a':'#EDEFF3');}
+  m.content=d?'#1d1838':'#E9E6F2';}
 function isDark(){return S.theme?S.theme==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);}
 function applyTheme(){const r=document.documentElement;if(S.theme)r.setAttribute('data-theme',S.theme);else r.removeAttribute('data-theme');
   const d=isDark();r.classList.toggle('isdark',d);setTimeout(()=>{try{syncBar()}catch(e){}},0);document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.content=d?'#0d0d24':'#EDEFF3';if(S.theme)m.removeAttribute('media');});}
