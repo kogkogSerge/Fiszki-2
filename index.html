@@ -703,6 +703,18 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 .shead{grid-template-columns:minmax(132px,1fr) minmax(0,auto) minmax(132px,1fr)}
 /* bars: marker outline, watercolour fill */
 .bar,.gbar .sg{border-color:var(--marker)!important}
+
+/* ===== v5: one outline everywhere — the thin soft beige line of the home cells ===== */
+:root{--marker:var(--sheetLine)}
+.topic::after,.act::after,.btn::after,.seg::after,.stat::after,.hard::after,.wl::after,.opt::after,.peek::after{display:none!important}
+.topic,.act,.btn,.seg,.stat,.hard,.wl,.opt,.peek{border:1.5px solid var(--sheetLine)!important}
+.act.primary,.btn.primary{border-color:rgba(160,70,30,.45)!important}
+.face::after{border:1.5px solid var(--sheetLine)!important;filter:none!important;outline:1.5px solid color-mix(in srgb,var(--cc) 45%,transparent);outline-offset:-8px}
+.face .fhead::after{filter:none;opacity:.55}
+.shead .icon::after,#home .tr .icon::after{border:1.5px solid var(--sheetLine);filter:none;opacity:1}
+.bar,.gbar .sg{border:1.5px solid var(--sheetLine)!important}
+.wrap[data-lean="r"] .face::after{border-width:3px!important}
+.wrap[data-lean="l"] .face::after{border-width:3px!important}
 </style>
 </head>
 <body>
