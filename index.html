@@ -781,6 +781,12 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
   background:color-mix(in srgb,var(--cc) 80%,#fff);color:#fff;font:800 10.5px/16px var(--body);text-align:center}
 .hbtn[data-n="0"]::after{background:#c9c0b2}
 .hbtn:disabled{opacity:.55}
+
+/* hints left, written inside the bulb */
+.hbtn svg{width:26px!important;height:30px!important}
+.hbtn::after{top:9px!important;right:auto!important;left:50%;margin-left:-8px;width:16px;min-width:0!important;height:16px;padding:0!important;border-radius:50%!important;
+  background:none!important;color:var(--cc)!important;font:800 13px/16px var(--body)!important}
+.hbtn[data-n="0"]::after{color:#b9ae9e!important}
 </style>
 </head>
 <body>
@@ -842,7 +848,7 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
           <div class="fhead"><span id="fLabel"></span><span class="tag again" id="fTag"></span><span></span></div>
           <div class="fbody"><div class="art" id="fArt" aria-hidden="true"><img class="o" alt=""><img class="b" alt=""></div><div class="ftxt"><div class="ru" id="fRu"></div><div class="ruNote" id="fNote"></div><div class="fex" id="fEx" hidden></div></div></div>
           <div class="ffoot" id="fFoot"></div>
-          <button class="hbtn" id="hintBtn" aria-label="Подсказка: первые буквы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button>
+          <button class="hbtn" id="hintBtn" aria-label="Подсказка: первые буквы"><svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22h6M10 25h4"/><path d="M12 2a8 8 0 0 0-4.8 14.4c.7.6 1.2 1.4 1.2 2.3V19.5h7.2v-.8c0-.9.5-1.7 1.2-2.3A8 8 0 0 0 12 2z"/></svg></button>
         </div>
         <div class="face back" id="back" aria-hidden="true">
           <div class="fhead"><span id="bLabel"></span><span class="tag" id="bTag"></span><span></span></div>
@@ -2579,8 +2585,8 @@ function fly(dir){
     if(ses&&ses.game&&RUN.won){RUN.after(()=>{busy=false;if(ses&&!$('sess').hidden)finish();});return;}
     nextCard();
     if(!ses||$('sess').hidden){busy=false;setFade('1',true);return;}
-    wrap.style.transition='none';wrap.style.transform=RM?'':'translateY(26px) scale(.86)';setFade('0',true);void wrap.offsetWidth;
-    wrap.style.transition='transform .62s cubic-bezier(.3,1.32,.5,1)';wrap.style.transform='';setFade('1');
+    wrap.style.transition='none';wrap.style.transform=RM?'':'translateY(18px) rotate(-1.2deg)';setFade('0',true);void wrap.offsetWidth;
+    wrap.style.transition='transform .42s cubic-bezier(.2,.8,.3,1)';wrap.style.transform='';setFade('1');
     wrap.dataset.lean='';setTint(0);busy=false;
   };
   if(RM){setFade('0');setTimeout(go,60);return;}
