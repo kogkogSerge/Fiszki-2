@@ -802,7 +802,8 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 .art.pic.out{opacity:0}
 
 /* background: the meadow painting instead of the doodle pattern */
-#app::before{background:linear-gradient(180deg,rgba(250,243,228,.78),rgba(250,243,228,.35) 16%,rgba(250,243,228,0) 30%),url(bg-meadow.jpg) 74% 100%/cover no-repeat!important}
+#app::before{background:linear-gradient(180deg,rgba(250,243,228,.78),rgba(250,243,228,.35) 16%,rgba(250,243,228,0) 30%),url(bg-meadow-wide.jpg) calc(50% + var(--bgx,-31vh)) 100%/auto 100% no-repeat!important;transition:background-position 1.4s cubic-bezier(.4,0,.2,1)}
+@media (prefers-reduced-motion:reduce){#app::before{transition:none}}
 
 .motes{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 
@@ -2072,14 +2073,17 @@ function loadAtlas(p){
       }catch(e){}ATLOK[p]=1;res();};
     im.onerror=()=>{ATLOK[p]=1;res();};im.src='atlas/'+p+'.png';}));}
 /* atlases still needed (and not ready) for these cards */
-const needPics=cards=>[...new Set(cards.filter(c=>PICS[c.key]&&!ATLOK[PICS[c.key][0]]).map(c=>PICS[c.key][0]))].map(loadAtlas);
+const needPics=cards=>[...new Set(cards.filter(c=>PICS[c.key]&&!ATLOK[PICS[c.key][0]]&&!(typeof EXPICS!=='undefined'&&EXPICS[c.key])).map(c=>PICS[c.key][0]))].map(loadAtlas);
 const artFor=c=>PURL[c.key]?(PICO[c.key]||(PICO[c.key]={custom:PURL[c.key]})):ART.get(c.key,ARTMAP[c.key]||'@B,16,16,20,1');
 /* warm all atlases in the background, one after another */
 setTimeout(()=>{[...new Set(Object.values(PICS).map(v=>v[0]))].reduce((q,p)=>q.then(()=>loadAtlas(p)),Promise.resolve());},600);
 /* both frames (eyes open / closed) sit stacked and are decoded up front; a blink only flips opacity, the src never changes mid-view */
 const PICLOAD={};function loadPic(u){if(!PICLOAD[u]){const im=new Image();im.decoding='async';im.src=u;PICLOAD[u]={im,ready:(im.decode?im.decode():new Promise(r=>{im.onload=r;})).catch(()=>{})};}return PICLOAD[u].ready;}
-function setPic(el,u){el.classList.remove('blink','out');el.querySelectorAll('img').forEach(i=>{if(i.getAttribute('src')!==u)i.src=u;});}
-function setArt(el,a){const w=el.offsetWidth||128,o=el.querySelector('.o'),b=el.querySelector('.b');
+function setPic(el,u){el.classList.remove('blink','out');const imgs=[...el.querySelectorAll('img')];if(imgs.every(i=>i.getAttribute('src')===u))return;
+  const P=PICLOAD[u],done=P&&P.im.complete&&P.im.naturalWidth;
+  if(!done)el.style.visibility='hidden';el.dataset.want=u;imgs.forEach(i=>{i.src=u;});
+  if(!done)loadPic(u).then(()=>{if(el.dataset.want===u)el.style.visibility='';});}
+function setArt(el,a){el.style.visibility='';el.dataset.want='';const w=el.offsetWidth||128,o=el.querySelector('.o'),b=el.querySelector('.b');
   el.classList.remove('blink');el.dataset.ready='';
   const uo=ART.url(a,w),ub=ART.hasBlink(a)?ART.url(a,w,true):uo;
   if(o.getAttribute('src')!==uo)o.src=uo;if(b.getAttribute('src')!==ub)b.src=ub;
@@ -2239,7 +2243,7 @@ function restartAnim(el,cls){if(RM||!el)return;el.classList.remove(cls);void el.
   if(cls==='enter'||cls==='lift')el.addEventListener('animationend',function f(e){if(e.target!==el)return;el.classList.remove(cls);el.removeEventListener('animationend',f);});}
 
 /* ================= SCREENS ================= */
-function show(id){if(id!=='done')stopRain();setTimeout(()=>{try{syncBar()}catch(e){}},0);['home','sess','done','list'].forEach(s=>{const el=$(s),on=s===id,was=!el.hidden;el.hidden=!on;if(on&&!was)restartAnim(el,'enter');});}
+function show(id){if(id==='home')$('app').style.removeProperty('--bgx');if(id!=='done')stopRain();setTimeout(()=>{try{syncBar()}catch(e){}},0);['home','sess','done','list'].forEach(s=>{const el=$(s),on=s===id,was=!el.hidden;el.hidden=!on;if(on&&!was)restartAnim(el,'enter');});}
 
 /* ---------- home ---------- */
 const MIX=20;
@@ -2441,7 +2445,9 @@ function refill(){const inQ=new Set(ses.q),pool=ses.items.filter(x=>x!==cur&&!in
   pick.forEach(x=>{x.review=true;});ses.q.push(...pick);}
 /* card colours, like the card families in the game: red, blue, purple, green, amber */
 const CARDC=[['#b5454b','#f5e2df'],['#4b6aab','#e3e8f3'],['#8a55ad','#eee3f3'],['#5b8748','#e5edda'],['#c27536','#f5e7d6']];
-function setCC(ti){const cc=CARDC[ti%CARDC.length],a=$('app');a.style.setProperty('--cc',cc[0]);a.style.setProperty('--ct',cc[1]);}
+/* where the camera looks in the meadow for each topic (vh from the painting's centre; the strip is mirrored on both sides) */
+const BGX=[-58,-12,40,-36,18,62,-24,4,50,-48,28,-6,58,-40,12,-62,34];
+function setCC(ti){const cc=CARDC[ti%CARDC.length],a=$('app');a.style.setProperty('--bgx',BGX[ti%BGX.length]+'vh');a.style.setProperty('--cc',cc[0]);a.style.setProperty('--ct',cc[1]);}
 function nextCard(){
   if(!ses.q.length){if(ses.game&&!RUN.won)refill();if(!ses.q.length)return finish();}
   cur=ses.q.shift();cur.shows++;hintLv=0;state='front';
@@ -2860,6 +2866,7 @@ function sideConfetti(hue){
 })();
 
 renderHome();show('home');
+setTimeout(()=>{Object.values(EXPICS).forEach(a=>loadPic(a[0]));Object.values(TOPIC_PIC).forEach(loadPic);},800);
 </script>
 </body>
 </html>
