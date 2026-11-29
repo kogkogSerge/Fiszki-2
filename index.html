@@ -618,7 +618,7 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 @media (prefers-reduced-motion:reduce){.face{animation:none!important}}
 
 /* ===== card v3: a game card — dark outline, coloured inner frame, title ribbon, round picture medallion, grey text box ===== */
-#card{--cc:#b5454b;--ct:#f5e2df;--cardInk:#3d3631}
+:root{--cc:#c27536;--ct:#f5e7d6;--cardInk:#3d3631;--marker:rgba(78,66,58,.42)}
 .face{background:#f8f5ee!important;border:2px solid var(--cardInk)!important;border-radius:13px!important;animation:none!important;
   box-shadow:0 2px 0 rgba(61,54,49,.25),0 16px 26px -16px rgba(90,55,30,.5),var(--glowSh,0 0 0 0 transparent)!important;padding:15px 17px 17px!important}
 .face::after{content:'';position:absolute;inset:6px;border:1.6px solid var(--cc)!important;border-radius:8px;opacity:.9;pointer-events:none}
@@ -658,9 +658,58 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 .wrap[data-lean="r"] .face::after{border-color:var(--ok)!important}
 .wrap[data-lean="l"] .face::after{border-color:var(--again)!important}
 @media (max-height:700px){.face .fbody>.art{margin:24px 0 20px!important}}
+
+/* ===== v4: felt-tip & watercolour — soft translucent outlines with a wobbly edge, washes instead of boxes ===== */
+/* card: both lines live on one pseudo layer that gets the marker filter, so text stays crisp */
+.face{border:0!important;box-shadow:0 14px 24px -16px rgba(90,55,30,.42),var(--glowSh,0 0 0 0 transparent)!important;
+  background:radial-gradient(120% 70% at 30% 0%,#fffdf8,transparent 60%),radial-gradient(90% 60% at 100% 100%,rgba(230,210,180,.25),transparent 70%),#f8f4ec!important}
+.face::after{inset:0!important;border:2.2px solid var(--marker)!important;border-radius:14px!important;opacity:1!important;
+  outline:1.8px solid color-mix(in srgb,var(--cc) 55%,transparent);outline-offset:-8px;filter:url(#mk)}
+.face .fhead::after{opacity:.6;filter:url(#mk)}
+.face .fhead::before{display:none}
+.face .fhead>span:first-child{border-radius:12px 14px 13px 11px/13px 11px 14px 12px;box-shadow:none;
+  background:radial-gradient(120% 100% at 30% 20%,color-mix(in srgb,var(--cc) 82%,#fff),var(--cc) 70%)}
+.face .fhead .tag{border-color:color-mix(in srgb,var(--cc) 55%,transparent)}
+/* no rings around the picture: a soft watercolour wash behind it */
+.face .fbody>.art::after{display:none}
+.face .fbody>.art::before{inset:-16px;border:0;border-radius:48% 52% 46% 54%/53% 47% 55% 45%;filter:url(#wc);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--ct) 70%,#fff) 0 55%,var(--ct) 80%,color-mix(in srgb,var(--ct) 75%,var(--cc) 25%) 96%,transparent 100%)}
+/* text area: a grey wash, no frame, no rule above */
+.face .ftxt{box-shadow:none!important;border-radius:16px 13px 17px 14px/14px 17px 13px 16px;
+  background:radial-gradient(110% 80% at 25% 15%,#efece6,transparent 65%),radial-gradient(90% 90% at 85% 90%,#dedad2,transparent 70%),#e7e4dd!important}
+.face .ftxt::before,.face .ftxt::after{display:none}
+.face .ex::before,.face .fex::before{background:rgba(61,54,49,.14)!important}
+.wrap[data-lean="r"] .face,.wrap[data-lean="l"] .face{box-shadow:0 14px 24px -16px rgba(90,55,30,.42)!important}
+.wrap[data-lean="r"] .face::after{border-color:color-mix(in srgb,var(--ok) 75%,transparent)!important;border-width:3.5px!important;outline-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.wrap[data-lean="l"] .face::after{border-color:color-mix(in srgb,var(--again) 75%,transparent)!important;border-width:3.5px!important;outline-color:color-mix(in srgb,var(--again) 45%,transparent)}
+
+/* every paper cell: the outline moves to a marker layer, the fill gets a light wash */
+.topic,.act,.btn,.seg,.stat,.hard,.wl,.opt,.peek{position:relative;border-color:transparent!important;
+  background:radial-gradient(120% 90% at 15% 0%,#fbf8f1,transparent 60%),radial-gradient(80% 100% at 100% 100%,rgba(225,200,165,.28),transparent 70%),var(--sheet)!important}
+.topic::after,.act::after,.btn::after,.seg::after,.stat::after,.hard::after,.wl::after,.opt::after,.peek::after{content:'';position:absolute;inset:-1.5px;border:1.8px solid var(--marker);border-radius:inherit;filter:url(#mk);pointer-events:none;opacity:.75}
+.act.primary,.btn.primary{background:radial-gradient(120% 90% at 20% 0%,#f0a679,transparent 60%),radial-gradient(90% 100% at 100% 100%,#d9733f,transparent 70%),var(--pri)!important}
+.act.primary::after,.btn.primary::after{border-color:rgba(150,60,20,.4)}
+.wl::after{z-index:2}
+
+/* session header: the topic as a coloured ribbon, icons on paper pads */
+.sinfo{gap:3px}
+#sess .sinfo b,#list .sinfo b{background:radial-gradient(120% 100% at 30% 20%,color-mix(in srgb,var(--cc) 82%,#fff),var(--cc) 70%);color:#fff;
+  padding:4px 14px 5px;border-radius:12px 14px 13px 11px/13px 11px 14px 12px;font-size:14.5px;max-width:100%}
+.shead .icon,#home .tr .icon{position:relative;width:40px!important;height:40px;margin:2px;border-radius:48% 52% 50% 50%/52% 48% 52% 48%;
+  background:radial-gradient(100% 100% at 30% 20%,#fbf8f1,var(--sheet) 70%)}
+.shead .icon::after,#home .tr .icon::after{content:'';position:absolute;inset:-1px;border:1.7px solid var(--marker);border-radius:inherit;filter:url(#mk);opacity:.7;pointer-events:none}
+.shead .icon svg,#home .tr .icon svg{width:20px;height:20px}
+.shead .rgt{gap:4px!important}
+.shead{grid-template-columns:minmax(132px,1fr) minmax(0,auto) minmax(132px,1fr)}
+/* bars: marker outline, watercolour fill */
+.bar,.gbar .sg{border-color:var(--marker)!important}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="mk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="wc" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <div class="zbg" id="zbg" aria-hidden="true"></div>
 <div id="app">
@@ -2222,7 +2271,7 @@ const RUN=(()=>{
 
 /* ---------- word list of a topic ---------- */
 let listTi=0,listJob=0;
-function openList(ti){
+function openList(ti){try{setCC(ti);}catch(e){}
   {const ps=needPics(pool(ti));if(ps.length){Promise.all(ps).then(()=>openList(ti));return;}}
   const t=T[ti],ph=S.mode==='p',items=pool(ti),k=items.filter(known).length;listTi=ti;
   loadAud('t'+t.id);if(ph)loadAud('extra');
@@ -2272,6 +2321,7 @@ function refill(){const inQ=new Set(ses.q),pool=ses.items.filter(x=>x!==cur&&!in
   pick.forEach(x=>{x.review=true;});ses.q.push(...pick);}
 /* card colours, like the card families in the game: red, blue, purple, green, amber */
 const CARDC=[['#b5454b','#f5e2df'],['#4b6aab','#e3e8f3'],['#8a55ad','#eee3f3'],['#5b8748','#e5edda'],['#c27536','#f5e7d6']];
+function setCC(ti){const cc=CARDC[ti%CARDC.length],a=$('app');a.style.setProperty('--cc',cc[0]);a.style.setProperty('--ct',cc[1]);}
 function nextCard(){
   if(!ses.q.length){if(ses.game&&!RUN.won)refill();if(!ses.q.length)return finish();}
   cur=ses.q.shift();cur.shows++;hintLv=0;state='front';
@@ -2281,7 +2331,7 @@ function nextCard(){
 function paint(){
   const c=cur.c;
   const tn=T[c.ti].short||T[c.ti].ru;$('fLabel').textContent=tn;$('bLabel').textContent=tn;
-  const cc=CARDC[c.ti%CARDC.length];card.style.setProperty('--cc',cc[0]);card.style.setProperty('--ct',cc[1]);
+  const cc=CARDC[c.ti%CARDC.length];setCC(c.ti);
   $('fTag').textContent=cur.shows>1?'ещё раз':'';
   /* a trailing note in brackets, like «низкий (ростом)», goes small underneath so it isn't mistaken for the answer */
   const nm=c.ru.match(/^(.*?\S)\s+\(([^()]+)\)\s*$/),main=nm?nm[1]:c.ru;
