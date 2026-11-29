@@ -715,11 +715,39 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 .bar,.gbar .sg{border:1.5px solid var(--sheetLine)!important}
 .wrap[data-lean="r"] .face::after{border-width:3px!important}
 .wrap[data-lean="l"] .face::after{border-width:3px!important}
+
+/* ===== v6 ===== */
+/* no title ribbon and no wash on the card */
+.face .fhead>span:first-child{display:none!important}
+.face .fbody>.art::before,.face .fbody>.art::after{display:none!important}
+/* no effects button, no effects */
+#fxBtn{display:none!important}
+.aura,.comboRow{display:none!important}
+.face::before{display:none!important}
+/* session background: one still colour per zone (crossfades between zones, nothing drifts) */
+.zl i{display:none!important}
+:root:not(.isdark) .zl{background:hsl(var(--h) 42% 88%)!important}
+:root:not(.isdark) .zl.on{opacity:.45}
+/* progress: thick soft painted strokes instead of thin vector lines */
+.bar,.gbar .sg{border:0!important;background:#ddcfb6!important;border-radius:8px!important;box-shadow:inset 0 1px 2px rgba(120,90,60,.12)!important;filter:url(#br);overflow:hidden}
+.bar{height:14px!important}
+.sbar{height:12px!important}
+.gbar{height:16px!important;gap:6px!important}
+.gbar .sg{height:12px!important}
+.bar i,.gbar .sg i{border-radius:8px!important;opacity:1!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 45%,rgba(0,0,0,.08)),#7ea65a!important}
+.gbar .sg.lose i{background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 45%,rgba(0,0,0,.08)),var(--again)!important}
+/* topic cells on home: progress as a soft painted strip along the bottom */
+.topic .tb{height:7px!important;bottom:8px!important;left:14px!important;border-radius:6px!important;filter:url(#br);
+  background:linear-gradient(180deg,rgba(255,255,255,.3),transparent 50%),#7ea65a!important;max-width:calc(100% - 28px)}
+.topic::before{content:'';position:absolute;left:14px;right:14px;bottom:8px;height:7px;border-radius:6px;background:#e4d8c3;filter:url(#br);pointer-events:none}
+.topic{padding-bottom:22px!important}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <filter id="mk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="br" x="-3%" y="-30%" width="106%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".06 .3" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
   <filter id="wc" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>
 </svg>
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -1983,7 +2011,7 @@ const EVERY=T.flatMap(t=>t.list.concat(t.phr));
 const KEY='fiszki-b1-v1';
 let S={w:{},mode:'w',voice:true,sfx:true,music:true,fx:false,game:true};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object'){S=Object.assign(S,o);S.w=S.w||{};}}catch(e){}
-S.sfx=true;if(S.music===undefined)S.music=true;
+S.sfx=true;S.fx=false;if(S.music===undefined)S.music=true;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 const known=c=>!!(S.w[c.key]&&S.w[c.key].s===1);
 const isRev=c=>!!(S.w[c.key]&&S.w[c.key].s===0);
@@ -2410,7 +2438,7 @@ function setFx(on){S.fx=on;save();
   $('fxBtn').setAttribute('aria-pressed',String(on));
   applyHeat();if(ses)paintCount();}
 $('fxBtn').setAttribute('aria-pressed',String(!!S.fx));
-$('fxBtn').onclick=()=>{setFx(!S.fx);SFX.tap();};
+$('fxBtn').onclick=()=>{};
 const isL=x=>/\p{L}/u.test(x);
 function hintHTML(s,lv){
   return s.split(/\s+/).map(w=>{
