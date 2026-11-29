@@ -616,6 +616,48 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 .screen.enter{animation:pageIn .4s cubic-bezier(.2,1,.3,1)}
 @keyframes pageIn{0%{transform:translateY(8px);opacity:.5}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.face{animation:none!important}}
+
+/* ===== card v3: a game card — dark outline, coloured inner frame, title ribbon, round picture medallion, grey text box ===== */
+#card{--cc:#b5454b;--ct:#f5e2df;--cardInk:#3d3631}
+.face{background:#f8f5ee!important;border:2px solid var(--cardInk)!important;border-radius:13px!important;animation:none!important;
+  box-shadow:0 2px 0 rgba(61,54,49,.25),0 16px 26px -16px rgba(90,55,30,.5),var(--glowSh,0 0 0 0 transparent)!important;padding:15px 17px 17px!important}
+.face::after{content:'';position:absolute;inset:6px;border:1.6px solid var(--cc)!important;border-radius:8px;opacity:.9;pointer-events:none}
+.face .fhead{display:flex;align-items:center;gap:6px;min-height:26px;position:relative;font-size:12.5px}
+.face .fhead::before{content:'';flex:none;width:31px;height:15px;background:
+  radial-gradient(circle at 7.5px 7.5px,var(--cc) 0 5px,transparent 5.6px),
+  radial-gradient(circle at 23px 7.5px,transparent 0 4.2px,var(--cardInk) 4.6px 5.8px,transparent 6.2px)}
+.face .fhead::after{content:'';position:absolute;top:-12px;left:50%;width:7px;height:7px;margin-left:-3.5px;background:var(--cc);transform:rotate(45deg)}
+.face .fhead>span:first-child{flex:none;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--cc);color:#fff;border-radius:999px;
+  padding:3px 12px 4px;font-family:var(--display);font-weight:700;font-size:13.5px;box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.18)}
+.face .fhead>span:first-child:empty{display:none}
+.face .fhead .tag{margin-left:auto;background:#f8f5ee!important;border:1.4px solid var(--cc);color:var(--cc)}
+.face .fhead .tag.again{border-color:var(--again);color:var(--again)}
+.face .fhead>span:last-child{display:none}
+/* the round picture */
+.face .fbody>.art{margin:30px 0 26px!important;isolation:isolate}
+.face .fbody>.art::before{content:'';position:absolute;inset:-20px;border-radius:50%;border:1.6px solid var(--cardInk);background:radial-gradient(circle at 50% 40%,#fbf8f2,var(--ct) 75%);z-index:-1}
+.face .fbody>.art::after{content:'';position:absolute;inset:-44px;border-radius:50%;z-index:-2;
+  background:repeating-radial-gradient(circle,transparent 0 6px,rgba(61,54,49,.1) 6px 7px);
+  -webkit-mask:radial-gradient(circle,transparent 0 58%,#000 60%,transparent 72%);mask:radial-gradient(circle,transparent 0 58%,#000 60%,transparent 72%)}
+/* grey text box with a little ornamental rule above it */
+.face .ftxt{position:relative;flex:1;min-height:0;background:#e6e3dc;border-radius:11px;padding:16px 12px 14px;margin-top:10px;
+  box-shadow:inset 0 0 0 1.4px rgba(61,54,49,.28),inset 0 3px 6px -3px rgba(61,54,49,.2)}
+.face .ftxt::before{content:'';position:absolute;left:-2px;right:-2px;top:-14px;height:9px;background:
+  radial-gradient(circle,transparent 0 2.2px,var(--cardInk) 2.6px 3.6px,transparent 4px) left center/9px 9px no-repeat,
+  radial-gradient(circle,transparent 0 2.2px,var(--cardInk) 2.6px 3.6px,transparent 4px) right center/9px 9px no-repeat,
+  linear-gradient(var(--cardInk),var(--cardInk)) center/calc(100% - 16px) 1.3px no-repeat}
+.face .ftxt::after{content:'';position:absolute;top:-13px;left:50%;width:7px;height:7px;margin-left:-3.5px;background:#f8f5ee;border:1.3px solid var(--cardInk);transform:rotate(45deg)}
+.face .ex::before,.face .fex::before{background:rgba(61,54,49,.25)!important;height:1px!important;width:110px!important;margin-left:-55px!important;margin-top:0}
+.face .ex .xp b{color:var(--cc)}
+.face .ex .xd i{background:#cfc8bb!important}.face .ex .xd i.on{background:var(--cc)!important}
+.face .ffoot{min-height:0}
+.face .ffoot:not(:empty){padding-top:10px}
+.hbtn{right:23px;bottom:23px;color:#8f8679}
+.wrap[data-lean="r"] .face{border-color:var(--ok)!important;box-shadow:inset 0 0 0 2px var(--ok),0 16px 26px -16px rgba(90,55,30,.5)!important}
+.wrap[data-lean="l"] .face{border-color:var(--again)!important;box-shadow:inset 0 0 0 2px var(--again),0 16px 26px -16px rgba(90,55,30,.5)!important}
+.wrap[data-lean="r"] .face::after{border-color:var(--ok)!important}
+.wrap[data-lean="l"] .face::after{border-color:var(--again)!important}
+@media (max-height:700px){.face .fbody>.art{margin:24px 0 20px!important}}
 </style>
 </head>
 <body>
@@ -674,7 +716,7 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
           <button class="hbtn" id="hintBtn" aria-label="Подсказка: первые буквы"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></button>
         </div>
         <div class="face back" id="back" aria-hidden="true">
-          <div class="fhead"><span></span><span class="tag" id="bTag"></span><span></span></div>
+          <div class="fhead"><span id="bLabel"></span><span class="tag" id="bTag"></span><span></span></div>
           <div class="fbody"><div class="art" id="bArt" aria-hidden="true"><img class="o" alt=""><img class="b" alt=""></div><div class="ftxt"><div class="plw" id="bPl"></div><div class="alt" id="bAlt" hidden></div><div class="ruSmall" id="bRu"></div><div class="ex" id="bEx" hidden><div class="xs" id="bExIn"><span class="xp" lang="pl" id="bExPl"></span><span class="xr" id="bExRu"></span></div><span class="xd" id="bExDots"><i></i><i></i><i></i></span></div></div></div>
           <div class="ffoot" id="bFoot"></div>
         </div>
@@ -2228,6 +2270,8 @@ function refill(){const inQ=new Set(ses.q),pool=ses.items.filter(x=>x!==cur&&!in
   const hard=shuffle(pool.filter(x=>x.missed||x.hinted)),rest=shuffle(pool.filter(x=>!x.missed&&!x.hinted));
   let pick=hard.slice(0,4).concat(rest).slice(0,6);if(!pick.length&&cur)pick=[cur];
   pick.forEach(x=>{x.review=true;});ses.q.push(...pick);}
+/* card colours, like the card families in the game: red, blue, purple, green, amber */
+const CARDC=[['#b5454b','#f5e2df'],['#4b6aab','#e3e8f3'],['#8a55ad','#eee3f3'],['#5b8748','#e5edda'],['#c27536','#f5e7d6']];
 function nextCard(){
   if(!ses.q.length){if(ses.game&&!RUN.won)refill();if(!ses.q.length)return finish();}
   cur=ses.q.shift();cur.shows++;hintLv=0;state='front';
@@ -2236,7 +2280,8 @@ function nextCard(){
 }
 function paint(){
   const c=cur.c;
-  $('fLabel').textContent=ses.mixed?T[c.ti].short:'';
+  const tn=T[c.ti].short||T[c.ti].ru;$('fLabel').textContent=tn;$('bLabel').textContent=tn;
+  const cc=CARDC[c.ti%CARDC.length];card.style.setProperty('--cc',cc[0]);card.style.setProperty('--ct',cc[1]);
   $('fTag').textContent=cur.shows>1?'ещё раз':'';
   /* a trailing note in brackets, like «низкий (ростом)», goes small underneath so it isn't mistaken for the answer */
   const nm=c.ru.match(/^(.*?\S)\s+\(([^()]+)\)\s*$/),main=nm?nm[1]:c.ru;
