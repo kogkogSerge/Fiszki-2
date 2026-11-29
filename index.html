@@ -802,8 +802,7 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 .art.pic.out{opacity:0}
 
 /* background: the meadow painting instead of the doodle pattern */
-#app::before{background:linear-gradient(180deg,rgba(250,243,228,.78),rgba(250,243,228,.35) 16%,rgba(250,243,228,0) 30%),url(bg-meadow-wide.jpg) calc(50% + var(--bgx,-31vh)) 100%/auto 100% no-repeat!important;transition:background-position 1.4s cubic-bezier(.4,0,.2,1)}
-@media (prefers-reduced-motion:reduce){#app::before{transition:none}}
+#app::before{background:linear-gradient(180deg,rgba(250,243,228,.78),rgba(250,243,228,.35) 16%,rgba(250,243,228,0) 30%),url(bg-meadow-wide.jpg) calc(50% + var(--bgx,-31vh)) 100%/auto 100% no-repeat!important}
 
 .motes{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 
