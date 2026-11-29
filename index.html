@@ -2445,7 +2445,7 @@ function paint(){
   const pl=$('bPl');pl.textContent=c.alts[0];pl.classList.toggle('long',c.alts[0].length>17);
   const alt=$('bAlt');alt.hidden=c.alts.length<2;alt.innerHTML=c.alts.length>1?'или <b lang="pl">'+c.alts.slice(1).map(esc).join('</b>, <b lang="pl">')+'</b>':'';
   cur.pics=EXPICS[c.key]||null;['fArt','bArt'].forEach(id=>$(id).classList.toggle('pic',!!cur.pics));
-  if(cur.pics)cur.pics.forEach(loadPic);{const nx=ses.q[0],np=nx&&EXPICS[nx.c.key];if(np)np.forEach(loadPic);}
+  if(cur.pics)loadPic(cur.pics[0]);{const nx=ses.q[0],np=nx&&EXPICS[nx.c.key];if(np)loadPic(np[0]);}
   if(cur.pics){curArt=null;setPic($('fArt'),cur.pics[0]);setPic($('bArt'),cur.pics[0]);restartAnim($('fArt'),'hop');}
   else{const a=artFor(c);setArt($('fArt'),a);setArt($('bArt'),a);curArt=a;restartAnim($('fArt'),'hop');}
   $('bRu').textContent=c.ru;
@@ -2463,7 +2463,7 @@ function paint(){
 const EX_MS=4500;let exTimer=null,exFade=null;
 function exHTML(e){return esc(e.pl).replace(/\*(.+?)\*/g,'<b>$1</b>');}
 let exMeasuring=false;
-function renderEx(i){const e=cur.exs[i];cur.exI=i;if(!exMeasuring&&cur.pics&&cur.pics[i])setPic($('bArt'),cur.pics[i]);
+function renderEx(i){const e=cur.exs[i];cur.exI=i;
   $('bExPl').innerHTML=exHTML(e);$('bExRu').textContent=e.ru;$('fEx').innerHTML='<span></span>';$('fEx').firstChild.textContent=e.ru;cur.exText=e.pl.replace(/\*/g,'').trim();
   const d=$('bExDots');d.hidden=cur.exs.length<2;[...d.children].forEach((x,k)=>{x.hidden=k>=cur.exs.length;x.classList.toggle('on',k===i);});}
 /* reserve the height of the tallest variant so nothing on the card jumps when they change */
@@ -2471,10 +2471,10 @@ function sizeEx(){const box=$('bExIn'),fb=$('fEx');box.style.minHeight=fb.style.
   exMeasuring=true;cur.exs.forEach((e,i)=>{renderEx(i);h=Math.max(h,box.offsetHeight);fh=Math.max(fh,fb.offsetHeight);});exMeasuring=false;
   box.style.minHeight=h+'px';fb.style.minHeight=fh+'px';box.classList.remove('out');fb.classList.remove('out');renderEx(0);}
 /* front (Russian only) and back (Polish + Russian) show the same example, so after a flip you see the one you just read */
-function stepEx(){if(!cur||cur.exs.length<2||$('sess').hidden)return;if(cur.pics&&state==='front')return;
+function stepEx(){if(!cur||cur.exs.length<2||$('sess').hidden)return;
   const box=$('bExIn'),fb=$('fEx'),n=((cur.exPend!=null?cur.exPend:cur.exI)+1)%cur.exs.length;cur.exPend=n;
   if(RM){renderEx(n);return;}
-  const ba=$('bArt'),pa=!!cur.pics;box.classList.add('out');fb.classList.add('out');if(pa)ba.classList.add('out');clearTimeout(exFade);
+  const ba=$('bArt'),pa=false;box.classList.add('out');fb.classList.add('out');if(pa)ba.classList.add('out');clearTimeout(exFade);
   const c0=cur,ready=pa&&cur.pics[n]?loadPic(cur.pics[n]):Promise.resolve();
   exFade=setTimeout(()=>{ready.then(()=>{if(cur!==c0||!cur.exs[n]||cur.exPend!==n)return;cur.exPend=null;renderEx(n);box.classList.remove('out');fb.classList.remove('out');ba.classList.remove('out');});},270);}
 function startEx(){stopEx();if(cur&&cur.exs.length>1)exTimer=setInterval(stepEx,EX_MS);}
