@@ -2800,19 +2800,19 @@ function sideConfetti(hue){
   const LEAF=[['rgba(190,200,110,','rgba(140,160,70,'],['rgba(215,200,110,','rgba(175,155,60,'],['rgba(170,190,100,','rgba(115,140,60,'],['rgba(232,196,110,','rgba(200,150,70,']];
   const PETAL=[['rgba(255,250,236,','rgba(240,225,190,'],['rgba(250,226,140,','rgba(230,190,90,'],['rgba(247,214,182,','rgba(230,170,130,']];
   const P=[],WIND=[];
-  function dust(init){return{k:'d',x:R(0,W),y:init?R(0,H):H+10,r:R(1.1,2.8),vx:R(-6,6),vy:R(-9,-3),ph:R(0,6.3),tw:R(.6,1.6),a:R(.4,.8)};}
-  function pollen(init){return{k:'p',x:init?R(0,W):-6,y:R(0,H),r:R(.7,1.4),vx:R(16,34),vy:R(-6,6),ph:R(0,6.3),wob:R(1.5,3.5),a:R(.55,.9)};}
-  function leaf(init){const petal=Math.random()<.4,pal=petal?PETAL:LEAF;return{k:'l',petal,x:init?R(0,W):-20,y:init?R(0,H):R(-.1,.7)*H,s:petal?R(4,6):R(6,9.5),vx:R(10,22),vy:R(4,12),rot:R(0,6.3),vr:R(-1.2,1.2),fl:R(0,6.3),vf:R(1.2,2.6),
-    col:pal[Math.floor(Math.random()*pal.length)],a:R(.5,.8)};}
-  function wind(){return{x0:R(-.2,.5)*W,y0:R(.1,.85)*H,L:R(.45,.8)*W,A:R(6,16),f:R(.6,1.2),cr:R(10,20),t:0,T:R(2.6,3.6),a:R(.35,.55)};}
-  for(let i=0;i<34;i++)P.push(dust(true));for(let i=0;i<28;i++)P.push(pollen(true));for(let i=0;i<14;i++)P.push(leaf(true));
+  function dust(init){return{k:'d',x:R(0,W),y:init?R(0,H):H+10,r:R(1.4,3.4),vx:R(-6,6),vy:R(-9,-3),ph:R(0,6.3),tw:R(.6,1.6),a:R(.55,.95)};}
+  function pollen(init){return{k:'p',x:init?R(0,W):-6,y:R(0,H),r:R(.9,1.9),vx:R(16,34),vy:R(-6,6),ph:R(0,6.3),wob:R(1.5,3.5),a:R(.7,1)};}
+  function leaf(init){const petal=Math.random()<.4,pal=petal?PETAL:LEAF;return{k:'l',petal,x:init?R(0,W):-20,y:init?R(0,H):R(-.1,.7)*H,s:petal?R(5,7.5):R(7.5,12),vx:R(10,22),vy:R(4,12),rot:R(0,6.3),vr:R(-1.2,1.2),fl:R(0,6.3),vf:R(1.2,2.6),
+    col:pal[Math.floor(Math.random()*pal.length)],a:R(.65,.92)};}
+  function wind(){return{x0:R(-.2,.5)*W,y0:R(.1,.85)*H,L:R(.45,.8)*W,A:R(6,16),f:R(.6,1.2),cr:R(12,24),t:0,T:R(2.8,3.8),a:R(.55,.8)};}
+  for(let i=0;i<40;i++)P.push(dust(true));for(let i=0;i<38;i++)P.push(pollen(true));for(let i=0;i<18;i++)P.push(leaf(true));
   let last=performance.now(),acc=0,run=true,nextWind=last/1000+R(1.5,3);
   function windPt(w,u){/* a gentle wave that ends in a curl */
     let px=w.x0+u*w.L,py=w.y0+Math.sin(u*6.283*w.f)*w.A;
     if(u>.72){const th=(u-.72)/.28*6.283*1.1;px+= -w.cr*Math.sin(th)*.9+ (u-.72)*w.L*-.6;py+= -w.cr*(1-Math.cos(th));}
     return[px,py];}
   function drawWind(w){const k=w.t/w.T,head=Math.min(1,k*1.35),tail=Math.max(0,head-.38),fade=k<.15?k/.15:k>.75?(1-k)/.25:1;
-    x.lineCap='round';x.lineWidth=2.1;
+    x.lineCap='round';x.lineWidth=2.8;
     const N=26;for(let i=0;i<N;i++){const u0=tail+(head-tail)*i/N,u1=tail+(head-tail)*(i+1)/N,p0=windPt(w,u0),p1=windPt(w,u1);
       x.strokeStyle='rgba(255,251,238,'+(w.a*fade*Math.sin(Math.PI*(i+.5)/N)).toFixed(3)+')';x.beginPath();x.moveTo(p0[0],p0[1]);x.lineTo(p1[0],p1[1]);x.stroke();}}
   function draw(p,t){
@@ -2832,7 +2832,7 @@ function sideConfetti(hue){
     const dt=Math.min(.05,(now-last)/1000);acc+=dt;last=now;if(acc<1/30)return;const d=acc;acc=0;   /* ~30 fps is plenty */
     const t=now/1000,wd=Math.sin(t*.13)*6;
     x.clearRect(0,0,W,H);
-    if(t>nextWind&&WIND.length<2){WIND.push(wind());nextWind=t+R(3.5,7);}
+    if(t>nextWind&&WIND.length<3){WIND.push(wind());nextWind=t+R(2.2,4.5);}
     for(let i=WIND.length-1;i>=0;i--){const w=WIND[i];w.t+=d;w.x0+=(18+wd)*d;if(w.t>=w.T){WIND.splice(i,1);continue;}drawWind(w);}
     for(let i=0;i<P.length;i++){const p=P[i];
       if(p.k==='d'){p.x+=(p.vx+wd*.4+Math.sin(t*.7+p.ph)*4)*d;p.y+=p.vy*d;
