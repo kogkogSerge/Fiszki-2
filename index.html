@@ -15,11 +15,11 @@
 (function(){try{if(!((matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone))return;
 var t=null;try{t=(JSON.parse(localStorage.getItem('fiszki-b1-v1')||'{}')||{}).theme}catch(e){}
 var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-var m=document.createElement('meta');m.name='theme-color';m.content=d?'#1d1838':'#E9E6F2';document.head.appendChild(m);}catch(e){}})();</script>
+var m=document.createElement('meta');m.name='theme-color';m.content=d?'#1d1712':'#ecdfc3';document.head.appendChild(m);}catch(e){}})();</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pangolin&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   /* layout: one-screen phone app. Topic list → one flip card + a 3-button thumb bar (left: miss, middle: hint/listen, right: advance) */
@@ -448,6 +448,216 @@ body:has(#sess:not([hidden])) .sky{display:none}
   .scroll{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
   #sess .stage{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 }
+
+/* =====================================================================
+   STORYBOOK — тёплая бумага, чернильные линии, «дрожащий» контур в 8 кадров,
+   кнопки как картонные жетоны. Слой поверх старого стиля: всё ниже перекрывает его.
+   ===================================================================== */
+:root,:root[data-theme="light"]{
+  --bg:#ecdfc3; --surface:#f8eed8; --ink:#3a2a1f; --muted:rgba(58,42,31,.62); --line:rgba(58,42,31,.28);
+  --accent:#b0442c; --ok:#5d8a3c; --again:#c4772a;
+  --display:'Pangolin','Comic Neue',ui-rounded,'Marker Felt',cursive;
+  --body:'Alegreya','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --paper:#f8eed8; --paper2:#efe1c2; --stroke:#3a2a1f; --edge:#d6c09a; --inkSoft:rgba(58,42,31,.42);
+  --pri:#a9452f; --priInk:#fbf1dc; --priEdge:#6e2a1b;
+  --okInk:#fbf1dc; --chip:rgba(58,42,31,.07); --track:rgba(58,42,31,.12); --sep:rgba(58,42,31,.3);
+  --lamp:rgba(255,214,150,.55); --vig:rgba(92,54,24,.26);
+  --au1:rgba(240,180,90,.35); --au2:rgba(230,150,90,.3); --au3:rgba(150,170,90,.28); --au4:rgba(220,120,90,.22);
+  --gl1:200,140,60; --gl2:210,150,70; --gl3:180,110,60;
+  --okRGB:93,138,60; --againRGB:196,119,42;
+  --skyO:1; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1d1712; --surface:#2b221a; --ink:#efe0c2; --muted:rgba(239,224,194,.6); --line:rgba(239,224,194,.22);
+    --accent:#e0805f; --ok:#9cc06a; --again:#e3a24f;
+    --paper:#2d241b; --paper2:#251d16; --stroke:rgba(239,224,194,.42); --fibre:none; --edge:#120d09; --inkSoft:rgba(239,224,194,.38);
+    --pri:#b8553a; --priInk:#fbf1dc; --priEdge:#5a2214;
+    --okInk:#1d1712; --chip:rgba(239,224,194,.08); --track:rgba(0,0,0,.3); --sep:rgba(239,224,194,.25);
+    --lamp:rgba(255,170,80,.16); --vig:rgba(0,0,0,.55);
+    --au1:rgba(255,170,70,.2); --au2:rgba(230,120,60,.16); --au3:rgba(150,170,80,.14); --au4:rgba(255,140,90,.12);
+    --okRGB:156,192,106; --againRGB:227,162,79;
+    --skyO:1; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1d1712; --surface:#2b221a; --ink:#efe0c2; --muted:rgba(239,224,194,.6); --line:rgba(239,224,194,.22);
+  --accent:#e0805f; --ok:#9cc06a; --again:#e3a24f;
+  --paper:#2d241b; --paper2:#251d16; --stroke:rgba(239,224,194,.42); --fibre:none; --edge:#120d09; --inkSoft:rgba(239,224,194,.38);
+  --pri:#b8553a; --priInk:#fbf1dc; --priEdge:#5a2214;
+  --okInk:#1d1712; --chip:rgba(239,224,194,.08); --track:rgba(0,0,0,.3); --sep:rgba(239,224,194,.25);
+  --lamp:rgba(255,170,80,.16); --vig:rgba(0,0,0,.55);
+  --au1:rgba(255,170,70,.2); --au2:rgba(230,120,60,.16); --au3:rgba(150,170,80,.14); --au4:rgba(255,140,90,.12);
+  --okRGB:156,192,106; --againRGB:227,162,79;
+  --skyO:1; color-scheme:dark;
+}
+:root{
+  /* paper grain + big soft fibres, drawn once and tiled */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .12 0 0 0 1.25 -.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fibre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .9 -.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  /* wobbly hand-drawn corners: three shapes the outlines step through at ~8 fps */
+  --wob1:18px 9px 16px 8px / 8px 16px 9px 18px;
+  --wob2:9px 17px 8px 18px / 17px 8px 18px 9px;
+  --wob3:16px 12px 18px 10px / 11px 18px 12px 15px;
+  font-synthesis:none;
+}
+body{font-family:var(--body);font-size:17px}
+h1,h2,.brand,.act b,.sum .n b,.stat b,.plw,.wl .p,.hard .p,.sinfo b,.peek,.alt b,.hint,.comboRow .combo,.done-in h2,.btn,.seg button,.ctrl button{font-family:var(--display);font-weight:400!important;letter-spacing:0}
+
+/* ---------- the room: warm paper, a lamp glow, a dark edge ---------- */
+body::after{background:var(--bg)}
+body::before{opacity:1!important;background:
+  radial-gradient(120% 80% at 50% 18%,var(--lamp),transparent 60%),
+  radial-gradient(140% 110% at 50% 45%,transparent 55%,var(--vig)),
+  var(--fibre),var(--bg)!important}
+.sky{opacity:1!important}
+.sky i{mix-blend-mode:normal;opacity:.5}
+.sky i:nth-child(1){background:radial-gradient(closest-side,rgba(255,200,120,.35),transparent)!important}
+.sky i:nth-child(2){background:radial-gradient(closest-side,rgba(230,160,100,.22),transparent)!important}
+.sky i:nth-child(3){background:radial-gradient(closest-side,rgba(170,180,110,.2),transparent)!important}
+.sky i:nth-child(4){background:radial-gradient(closest-side,rgba(220,130,100,.16),transparent)!important}
+.sky i:nth-child(5){background:radial-gradient(closest-side,rgba(255,225,170,.24),transparent)!important}
+:root.isdark .sky i{opacity:.35}
+/* grain over everything, like printed on old paper */
+#app::before{content:'';position:fixed;inset:-50px;background:var(--grain);opacity:.55;pointer-events:none;z-index:-1}
+:root.isdark #app::before{opacity:.35}
+/* dust in the lamp light, drifting slowly */
+#app::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.5;
+  background-image:radial-gradient(1.6px 1.6px at 12% 22%,rgba(255,236,190,.9),transparent),radial-gradient(1.2px 1.2px at 78% 14%,rgba(255,236,190,.8),transparent),
+  radial-gradient(1.8px 1.8px at 64% 58%,rgba(255,236,190,.7),transparent),radial-gradient(1.3px 1.3px at 30% 74%,rgba(255,236,190,.8),transparent),
+  radial-gradient(1.5px 1.5px at 88% 82%,rgba(255,236,190,.7),transparent),radial-gradient(1.1px 1.1px at 46% 36%,rgba(255,236,190,.8),transparent);
+  animation:dust 38s linear infinite alternate}
+:root:not(.isdark) #app::after{opacity:.0}
+@keyframes dust{to{transform:translate(-14px,-40px)}}
+
+/* session backgrounds keep a colour per zone, but faded like watercolour on paper */
+.zbg{--zs:24%;--zl:66%;--za:.6;--b1:88%;--b2:84%}
+:root.isdark .zbg{--zs:22%;--zl:34%;--za:.8;--b1:11%;--b2:14%}
+.zl{background:radial-gradient(120% 80% at 50% 18%,var(--lamp),transparent 60%),radial-gradient(140% 110% at 50% 45%,transparent 55%,var(--vig)),
+  linear-gradient(180deg,hsl(var(--h) 26% var(--b1)),hsl(calc(var(--h) + 8) 22% var(--b2)) 55%,hsl(var(--h) 24% calc(var(--b1) - 2%)))!important}
+
+/* ---------- ink outlines, shared by every paper thing ---------- */
+.topic,.act,.btn,.seg,.stat,.hard,.wl,.opt,.peek,.ctrl button,.face{
+  border:2px solid var(--stroke)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.topic,.act,.btn,.stat,.opt,.ctrl button{border-radius:var(--wob1)!important}
+.face{border-radius:var(--wob1)}
+.topic,.act:not(.primary),.btn:not(.primary),.seg,.stat,.hard,.wl,.opt,.peek,.ctrl button:not(.r){
+  background:var(--grain),linear-gradient(var(--paper),var(--paper2))!important;
+  box-shadow:0 3px 0 var(--edge),0 10px 18px -12px rgba(60,30,10,.45)!important}
+:root.isdark .topic,:root.isdark .act:not(.primary),:root.isdark .btn:not(.primary),:root.isdark .seg,:root.isdark .stat,:root.isdark .hard,:root.isdark .wl,:root.isdark .opt,:root.isdark .peek{
+  box-shadow:0 3px 0 var(--edge),0 10px 18px -10px rgba(0,0,0,.6)!important}
+/* the filled buttons look like a red leather tab / wax seal */
+.act.primary,.btn.primary,.ctrl .r{background:var(--grain),linear-gradient(#b9563c,var(--pri))!important;color:var(--priInk)!important;border-color:var(--priEdge)!important;
+  box-shadow:inset 0 1px 0 rgba(255,220,180,.35),0 3px 0 var(--priEdge),0 10px 18px -10px rgba(90,30,10,.55)!important}
+.ctrl .r.ok{background:var(--grain),var(--ok)!important}
+
+/* little hand tilt, so the list looks laid out by hand */
+.topics li:nth-child(3n+1) .topic{rotate:-.35deg}
+.topics li:nth-child(3n+2) .topic{rotate:.3deg}
+.topics li:nth-child(3n) .topic{rotate:-.1deg}
+.acts .act:first-child{rotate:-.6deg}.acts .act:last-child{rotate:.5deg}
+
+/* press: the token sinks into the table instead of shrinking */
+.topic,.act,.btn,.seg button,.ctrl button{transition:translate .07s ease,box-shadow .07s ease,background-color .15s,color .15s!important}
+.topic:active,.act:active:not(:disabled),.btn:active,.ctrl button:active:not(:disabled){transform:none!important;translate:0 3px;box-shadow:0 0 0 var(--edge),0 4px 8px -6px rgba(60,30,10,.4)!important}
+.act.primary:active,.btn.primary:active{box-shadow:inset 0 1px 0 rgba(255,220,180,.3),0 0 0 var(--priEdge)!important}
+.icon{border-radius:50%}
+.icon:active,.tlist:active{transform:none!important;translate:0 2px;background:var(--chip)}
+
+/* ---------- home ---------- */
+.brand{font-size:28px;gap:10px}
+.flag{width:18px;height:18px;border:2px solid var(--ink);box-shadow:none;background:linear-gradient(#f8eed8 50%,#b0442c 50%);border-radius:48% 52% 50% 50%/52% 48% 52% 48%}
+.seg{padding:3px;border-radius:var(--wob2)!important}
+.seg button{border-radius:var(--wob3);font-size:16px;color:var(--muted);padding:5px 12px}
+.seg button[aria-pressed="true"]{background:var(--pri)!important;color:var(--priInk)!important;box-shadow:inset 0 -2px 0 var(--priEdge)}
+.sum .n b{font-size:52px}
+.sum .n span{font-style:italic}
+.act b{font-size:21px}
+.act small,.how{font-style:italic}
+.pill{background:var(--again);color:#fff8ea;border:1.5px solid var(--ink);border-radius:var(--wob3);font-family:var(--display);font-weight:400}
+.list-h{font-family:var(--display);font-size:20px;text-transform:none;letter-spacing:0;color:var(--ink);margin:10px 2px -6px;font-weight:400;display:flex;align-items:center;gap:10px}
+.list-h::before,.list-h::after{content:'';flex:1;height:7px;background:no-repeat center/100% 7px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 7' preserveAspectRatio='none'%3E%3Cpath d='M1 4 C 15 1, 25 6, 40 3.5 S 70 2, 85 4.5 S 110 2.5, 119 3.8' fill='none' stroke='%233a2a1f' stroke-opacity='.55' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+:root.isdark .list-h::before,:root.isdark .list-h::after{filter:invert(.9)}
+.list-h::before{flex:.25}
+.topic .nm{font-size:17px}
+.topic .pl{font-style:italic}
+.topic .ct b{font-family:var(--display);font-weight:400}
+.topic .tb{height:4px;bottom:3px;left:10px;border-radius:2px;background:repeating-linear-gradient(-45deg,var(--ok) 0 4px,color-mix(in srgb,var(--ok) 70%,#fff) 4px 7px);max-width:calc(100% - 20px)}
+.topics .rst{background:var(--accent);border-radius:var(--wob1);font-family:var(--display);font-weight:400;font-size:17px}
+.reset{font-style:italic;text-decoration-style:wavy;text-decoration-thickness:1px}
+
+/* progress: an inked tube with a hatched fill */
+.bar,.gbar .sg{background:rgba(58,42,31,.08);border:1.5px solid var(--stroke);box-shadow:none;border-radius:6px 3px 5px 4px/4px 6px 3px 5px}
+.bar{height:11px}
+.gbar{height:14px}.gbar .sg{height:9px}
+.bar i,.gbar .sg i{background:repeating-linear-gradient(-45deg,var(--ok) 0 5px,color-mix(in srgb,var(--ok) 72%,#fff) 5px 8px)!important;border-radius:2px}
+.gbar .sg.lose i{background:repeating-linear-gradient(-45deg,var(--again) 0 5px,color-mix(in srgb,var(--again) 72%,#fff) 5px 8px)!important}
+
+/* ---------- the card: an old playing card with a double ink frame ---------- */
+.face{background:var(--grain),radial-gradient(130% 90% at 50% 0%,#fffaf0,transparent 70%),linear-gradient(var(--paper),var(--paper2))!important;
+  box-shadow:0 4px 0 var(--edge),0 7px 0 -2px color-mix(in srgb,var(--edge) 80%,#000),0 22px 30px -16px rgba(60,30,10,.55),var(--glowSh,0 0 0 0 transparent)!important;
+  border-width:2.5px!important;animation:boil .375s steps(1) infinite}
+:root.isdark .face{background:var(--grain),radial-gradient(130% 90% at 50% 0%,rgba(255,200,130,.1),transparent 70%),linear-gradient(var(--paper),var(--paper2))!important;
+  box-shadow:0 4px 0 var(--edge),0 22px 30px -14px rgba(0,0,0,.7),var(--glowSh,0 0 0 0 transparent)!important}
+.face::after{content:'';position:absolute;inset:7px;border:1.3px solid var(--inkSoft);opacity:.8;border-radius:var(--wob2);pointer-events:none;animation:boil2 .375s steps(1) infinite}
+/* corner flourishes */
+.fhead{position:relative}
+.face .fhead::before,.face .fhead::after{content:'❦';position:absolute;top:-4px;font-size:15px;color:var(--inkSoft);font-family:serif}
+.face .fhead::before{left:-6px;transform:scaleX(-1)}
+.face .fhead::after{right:-6px}
+@keyframes boil{0%{border-radius:var(--wob1)}33%{border-radius:var(--wob2)}66%{border-radius:var(--wob3)}}
+@keyframes boil2{0%{border-radius:var(--wob2)}33%{border-radius:var(--wob3)}66%{border-radius:var(--wob1)}}
+.face::before{background:conic-gradient(from var(--ang),#d9a441,#b0442c,#7a9a46,#c4772a,#d9a441)!important;border-radius:inherit}
+.tag{background:transparent;border:1.5px solid var(--ink);border-radius:var(--wob3);font-family:var(--display);font-weight:400;font-size:13.5px;padding:1px 10px}
+.tag.again{color:var(--again);border-color:var(--again)}
+.fhead{color:var(--muted);font-style:italic}
+.ru{font-weight:500}
+.plw{font-size:clamp(34px,10vw,46px);line-height:1.1}
+.plw.long{font-size:clamp(25px,7.2vw,32px)}
+.ex .xp{font-style:italic;font-size:18px}
+.ex .xp b{font-style:normal;color:var(--accent)}
+.ex::before,.fex::before{height:7px;margin-top:-3px;background:no-repeat center/100% 7px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 7' preserveAspectRatio='none'%3E%3Cpath d='M2 4 C 20 1.5, 35 6, 60 3.5 S 95 2, 118 4' fill='none' stroke='%233a2a1f' stroke-opacity='.45' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E")!important}
+:root.isdark .ex::before,:root.isdark .fex::before{filter:invert(.9)}
+.ex .xd i{border-radius:50%;background:var(--ink)}
+.hint{font-size:28px}
+.hw .g{border-bottom:2px dashed var(--inkSoft)}
+.ffoot{font-style:italic}
+.peek{border-radius:var(--wob3)!important;font-size:19px}
+/* swipe colours: the ink frame turns green/amber */
+.wrap[data-lean="r"] .face{border-color:var(--ok)!important;box-shadow:inset 0 0 0 3px var(--ok),0 4px 0 var(--edge),0 22px 30px -16px rgba(60,30,10,.55)!important}
+.wrap[data-lean="l"] .face{border-color:var(--again)!important;box-shadow:inset 0 0 0 3px var(--again),0 4px 0 var(--edge),0 22px 30px -16px rgba(60,30,10,.55)!important}
+.wrap[data-lean="r"] .face::after{border-color:var(--ok)}
+.wrap[data-lean="l"] .face::after{border-color:var(--again)}
+.hbtn.on{color:var(--again)}
+.art.shine{filter:drop-shadow(0 0 8px rgba(255,190,90,.55))}
+.combo{background:linear-gradient(90deg,var(--accent),#d9a441,var(--ok))}
+.comboRow .combo{font-size:19px}
+
+/* ---------- word list & hard words: a ruled notebook page ---------- */
+.wl,.hard{border-radius:var(--wob1)!important}
+.wl li,.hard li{border-top:1px dashed var(--line)}
+.wl{background:var(--grain),linear-gradient(var(--paper),var(--paper2))!important;position:relative}
+.wl::before{content:'';position:absolute;left:60px;top:0;bottom:0;width:1px;background:rgba(176,68,44,.35);pointer-events:none}
+.wl .st{width:9px;height:9px;border:1.5px solid var(--ink)}
+
+/* ---------- finish screen ---------- */
+.done-in h2{font-size:38px}
+.done-in .whead h2{font-size:48px;background-image:linear-gradient(100deg,var(--ink) 0 30%,var(--accent) 45%,#d9a441 52%,var(--ink) 68% 100%)!important}
+.stat b{font-size:40px}
+.stat span{font-style:italic}
+.stat.ok b{color:var(--ok)}.stat.again b{color:var(--again)}
+
+/* ---------- settings switch: a little brass lever ---------- */
+.switch{background:var(--track);border:1.5px solid var(--ink)}
+.switch::after{background:#f3dfb0;border:1.5px solid var(--ink);top:2px;left:2px;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.switch[aria-checked="true"]{background:var(--ok)}
+
+/* screens come in like a page being laid down */
+.screen.enter{animation:pageIn .42s cubic-bezier(.2,1,.3,1)}
+@keyframes pageIn{0%{transform:translateY(10px) rotate(-.6deg);opacity:.4}100%{transform:none;opacity:1}}
+
+@media (prefers-reduced-motion:reduce){.face,.face::after,#app::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1757,87 +1967,99 @@ try{speechSynthesis.getVoices();}catch(e){}
 
 /* ================= UI SOUNDS: тихие синтезированные звуки ================= */
 const SFX=(()=>{
-  let master=null,nb=null;
+  /* storybook sounds: cardboard clicks, paper turns, a music box. A small room reverb makes them feel physical. */
+  let master=null,room=null,nb=null;
   function out(){if(!S.sfx)return null;const c=getCtx();if(!c)return null;if(c.state==='suspended')c.resume().catch(()=>{});
-    if(!master){master=c.createGain();master.gain.value=.6;master.connect(c.destination);}return c;}
-  function tone(f0,f1,dur,vol,type,delay){const c=out();if(!c)return;const t=c.currentTime+(delay||0);const o=c.createOscillator(),g=c.createGain();
-    o.type=type||'sine';o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur*.8);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-    o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.03);}
-  function noise(dur,vol,f0,f1,delay){const c=out();if(!c)return;
-    if(!nb){const n=Math.floor(c.sampleRate*.3);nb=c.createBuffer(1,n,c.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;}
-    const t=c.currentTime+(delay||0),s=c.createBufferSource();s.buffer=nb;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;
-    f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);const g=c.createGain();
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+dur*.3);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-    s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+dur+.02);}
+    if(!master){master=c.createGain();master.gain.value=.7;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=7000;master.connect(lp);lp.connect(c.destination);
+      try{const L=Math.floor(c.sampleRate*.5),ir=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3);}
+        const cv=c.createConvolver();cv.buffer=ir;room=c.createGain();room.gain.value=.16;room.connect(cv);cv.connect(lp);}catch(e){room=null;}}
+    return c;}
+  const r=(a,b)=>a+Math.random()*(b-a);
+  function dst(g,wet){g.connect(master);if(room&&wet)g.connect(room);}
+  /* filtered noise: paper, swishes, the body of a click */
+  function nz(dur,vol,type,f0,f1,q,delay,att,wet){const c=out();if(!c)return;
+    if(!nb){const n=Math.floor(c.sampleRate*.5);nb=c.createBuffer(1,n,c.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;}
+    const t=c.currentTime+(delay||0),s=c.createBufferSource();s.buffer=nb;s.playbackRate.value=r(.9,1.1);
+    const f=c.createBiquadFilter();f.type=type;f.Q.value=q||1;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+    const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+(att||.004));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    s.connect(f);f.connect(g);dst(g,wet);s.start(t,Math.random()*.3);s.stop(t+dur+.02);}
+  /* a wooden / cardboard knock: a quick falling tone plus a click */
+  function wood(f,vol,delay){const c=out();if(!c)return;const t=c.currentTime+(delay||0),o=c.createOscillator(),g=c.createGain();
+    o.type='triangle';o.frequency.setValueAtTime(f*1.6,t);o.frequency.exponentialRampToValueAtTime(f,t+.012);o.frequency.exponentialRampToValueAtTime(f*.82,t+.09);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.11);
+    o.connect(g);dst(g,true);o.start(t);o.stop(t+.13);nz(.025,vol*.7,'bandpass',f*3.2,0,2.5,delay);}
+  /* music-box tine: pure tone, a soft octave and a faint metallic overtone */
+  function tine(f,vol,delay,len){const c=out();if(!c)return;const t=c.currentTime+(delay||0),L=len||1.4;
+    [[1,1,L],[2.0,.22,L*.6],[5.4,.07,.18]].forEach(([m,a,d])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*m;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);dst(g,true);o.start(t);o.stop(t+d+.02);});}
   return{
-    tap(){tone(1320,990,.05,.045);},
-    pop(){tone(420,780,.1,.06);},
-    flip(){noise(.17,.05,700,2600);tone(620,900,.08,.03,'triangle',.05);},
-    good(){tone(784,0,.16,.055);tone(1175,0,.24,.05,'sine',.07);},
-    bad(){tone(392,294,.22,.055);},
-    hint(){tone(1568,0,.07,.03,'triangle');tone(2093,0,.1,.028,'triangle',.05);},
-    swish(){noise(.18,.04,1600,600);},
-    done(){[523,659,784,1047].forEach((f,i)=>tone(f,0,.26,.045,'sine',i*.09));},
-    combo(){[1047,1319,1568].forEach((f,i)=>tone(f,0,.3,.022,'sine',i*.07));},
-    flag(){tone(988,0,.18,.045);tone(1319,0,.32,.045,'sine',.09);},
-    win(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,0,.32,.045,'sine',i*.08));}
+    tap(){wood(r(820,980),.07);},
+    pop(){wood(520,.07);tine(1568,.02,.02,.4);},
+    flip(){nz(.11,.09,'bandpass',800,3400,.7,0,.035,true);nz(.05,.06,'highpass',3000,0,.7,.085);wood(210,.035,.11);},
+    good(){tine(784,.06);tine(1175,.055,.09,1.8);},
+    bad(){wood(330,.07);wood(247,.065,.1);},
+    hint(){tine(1568,.03,0,.6);tine(2093,.025,.06,.8);},
+    swish(){nz(.24,.06,'bandpass',2400,700,.8,0,.06,true);},
+    done(){[523,659,784,1047].forEach((f,i)=>tine(f,.05,i*.11,1.8));},
+    combo(){[1319,1568,2093].forEach((f,i)=>tine(f,.028,i*.08,1));},
+    flag(){nz(.11,.05,'bandpass',900,3000,.7,0,.03,true);tine(988,.05,.04);tine(1319,.05,.14,1.8);},
+    win(){[523,659,784,1047,1319].forEach((f,i)=>tine(f,.05,i*.1,2));[523,784,1047].forEach(f=>tine(f,.03,.6,2.6));}
   };
 })();
 
-/* ---------- background music: endless, generated in the browser (sunny, chill, light) ---------- */
+/* ---------- background music: an endless little waltz generated in the browser —
+   music box melody, a plucked guitar "oom-pa-pa", a soft harmonium, and old-record crackle ---------- */
 const MUSIC=(()=>{
-  let out=null,wet=null,timer=null,on=false,step=0,next=0,bar=0,noiseB=null,birdAt=0,mel=4,duckT=0;
-  const BPM=76,SP=60/BPM/4; // a sixteenth
+  let out=null,wet=null,timer=null,on=false,step=0,next=0,mel=4,crk=null;
+  const BPM=88,SP=60/BPM/2; // an eighth; a bar of 3/4 is six of them
   const mtof=m=>440*Math.pow(2,(m-69)/12);
-  // F major, sunny: Fmaj9 – Am7 – Bbmaj7 – C6/9  (two bars each)
-  const CH=[[53,57,60,64,67],[57,60,64,67,72],[58,62,65,69,72],[48,55,57,62,64]];
-  const BASS=[41,45,46,48];
-  const PENTA=[65,67,69,72,74,77,79,81,84];
+  // D major, nostalgic: D – F#m – G – A | Bm – G – Em – A7
+  const CH=[[62,66,69],[61,66,69],[62,67,71],[61,64,69],[62,66,71],[62,67,71],[64,67,71],[61,64,67]];
+  const BASS=[38,42,43,45,47,43,40,45];
+  const SC=[74,76,78,79,81,83,85,86,88];
   function ctx(){const c=getCtx();if(!c)return null;
-    if(!out){out=c.createGain();out.gain.value=0;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;
+    if(!out){out=c.createGain();out.gain.value=0;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4200;
       const comp=c.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=3;out.connect(lp);lp.connect(comp);comp.connect(c.destination);
-      // soft echo for space
-      wet=c.createGain();wet.gain.value=.28;const d=c.createDelay(2);d.delayTime.value=SP*6;const fb=c.createGain();fb.gain.value=.32;
-      const dl=c.createBiquadFilter();dl.type='lowpass';dl.frequency.value=2400;wet.connect(d);d.connect(dl);dl.connect(fb);fb.connect(d);dl.connect(out);}
+      wet=c.createGain();wet.gain.value=.3;const d=c.createDelay(2);d.delayTime.value=SP*3;const fb=c.createGain();fb.gain.value=.3;
+      const dl=c.createBiquadFilter();dl.type='lowpass';dl.frequency.value=2200;wet.connect(d);d.connect(dl);dl.connect(fb);fb.connect(d);dl.connect(out);}
     return c;}
-  function env(c,g,t,a,peak,dec){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dec);}
-  function pad(c,t,notes,dur){notes.forEach((m,i)=>{[-4,4].forEach(dt=>{const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();
-      o.type='triangle';o.frequency.value=mtof(m);o.detune.value=dt;f.type='lowpass';f.frequency.value=1100;
-      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022,t+1.4);g.gain.setValueAtTime(.022,t+dur-1.2);g.gain.linearRampToValueAtTime(0,t+dur+.4);
-      o.connect(f);f.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.5);});});}
-  function keys(c,t,m,v,echo){const o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain(),g2=c.createGain();
-    o.type='sine';o.frequency.value=mtof(m);o2.type='sine';o2.frequency.value=mtof(m)*2.001;g2.gain.value=.18;
-    env(c,g,t,.006,v,1.1);o.connect(g);o2.connect(g2);g2.connect(g);g.connect(out);if(echo)g.connect(wet);
-    o.start(t);o2.start(t);o.stop(t+1.3);o2.stop(t+1.3);}
+  function crackle(c){if(crk)return;const L=c.sampleRate*4,b=c.createBuffer(1,L,c.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<L;i++){d[i]=(Math.random()*2-1)*.012;if(Math.random()<.0005){const a=(Math.random()*.7+.2)*(Math.random()<.5?-1:1),n=2+Math.floor(Math.random()*6);for(let k=0;k<n&&i+k<L;k++)d[i+k]+=a*(1-k/n);}}
+    const s=c.createBufferSource();s.buffer=b;s.loop=true;const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=2600;f.Q.value=.5;const g=c.createGain();g.gain.value=.22;
+    s.connect(f);f.connect(g);g.connect(out);s.start();crk=s;}
+  function tine(c,t,m,v){const f=mtof(m);[[1,1,1.7],[2,.2,.9],[5.4,.06,.2]].forEach(([k,a,dd])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*k;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dd);o.connect(g);g.connect(out);g.connect(wet);o.start(t);o.stop(t+dd+.05);});}
+  function pluck(c,t,m,v){const o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='triangle';o.frequency.value=mtof(m);
+    f.type='lowpass';f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(500,t+.3);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.7);
+    o.connect(f);f.connect(g);g.connect(out);o.start(t);o.stop(t+.75);}
+  function strum(c,t,notes,v){notes.forEach((m,i)=>pluck(c,t+i*.014,m-12,v));}
   function bass(c,t,m){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=mtof(m);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.11,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+SP*7);
-    o.connect(g);g.connect(out);o.start(t);o.stop(t+SP*7+.05);}
-  function shaker(c,t,v){if(!noiseB){const n=Math.floor(c.sampleRate*.2);noiseB=c.createBuffer(1,n,c.sampleRate);const d=noiseB.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;}
-    const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=noiseB;f.type='highpass';f.frequency.value=6500;
-    env(c,g,t,.004,v,.06);s.connect(f);f.connect(g);g.connect(out);s.start(t);s.stop(t+.1);}
-  function bird(c,t){const p=c.createStereoPanner?c.createStereoPanner():null;if(p){p.pan.value=Math.random()*1.4-.7;p.connect(out);}
-    const n=2+Math.floor(Math.random()*4),base=2600+Math.random()*1400;
-    for(let i=0;i<n;i++){const o=c.createOscillator(),g=c.createGain(),tt=t+i*(.09+Math.random()*.05);o.type='sine';
-      o.frequency.setValueAtTime(base,tt);o.frequency.exponentialRampToValueAtTime(base*(1.25+Math.random()*.4),tt+.04);o.frequency.exponentialRampToValueAtTime(base*.85,tt+.08);
-      env(c,g,tt,.005,.018,.08);o.connect(g);g.connect(p||out);o.start(tt);o.stop(tt+.12);}}
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+SP*3.5);
+    o.connect(g);g.connect(out);o.start(t);o.stop(t+SP*3.6);}
+  /* harmonium/accordion: two slightly detuned reeds with a slow bellows swell and a little tremolo */
+  function reed(c,t,notes,dur){const tr=c.createOscillator(),tg=c.createGain();tr.frequency.value=5.2;tg.gain.value=.004;tr.connect(tg);tr.start(t);tr.stop(t+dur+.6);
+    notes.forEach(m=>{[-6,6].forEach(dt=>{const o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();o.type='sawtooth';o.frequency.value=mtof(m-12);o.detune.value=dt;
+      f.type='lowpass';f.frequency.value=850;f.Q.value=.6;tg.connect(g.gain);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.0075,t+dur*.45);g.gain.linearRampToValueAtTime(0,t+dur+.4);
+      o.connect(f);f.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.5);});});}
+  function nearChord(notes){const tones=SC.map((m,i)=>[m,i]).filter(([m])=>notes.some(n=>(m-n)%12===0));
+    let best=mel,bd=99;tones.forEach(([,i])=>{const d=Math.abs(i-mel);if(d<bd){bd=d;best=i;}});return best;}
   function tick(){const c=ctx();if(!c||!on)return;
-    while(next<c.currentTime+.35){const t=next,s16=step%32,ch=Math.floor(step/32)%4,notes=CH[ch];
-      if(s16===0){pad(c,t,notes,SP*32);bar++;}
-      if(s16===0||s16===16)bass(c,t,BASS[ch]+(s16===16&&Math.random()<.4?7:0));
-      if(s16===10&&Math.random()<.5)bass(c,t,BASS[ch]+12);
-      // gentle broken-chord keys on eighths, some skipped
-      if(s16%2===0&&Math.random()<(s16%8===0?.9:.55))keys(c,t+(Math.random()*.012),notes[Math.floor(Math.random()*notes.length)]+12,.05,false);
-      // a lazy melody: pentatonic random walk, mostly quarter notes, sometimes rests
-      if(s16%4===0&&Math.random()<.42){mel=Math.max(0,Math.min(PENTA.length-1,mel+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));keys(c,t,PENTA[mel],.065,true);}
-      if(s16%4===2)shaker(c,t,.02);if(s16%8===4)shaker(c,t,.012);
-      if(t>birdAt){if(birdAt)bird(c,t);birdAt=t+7+Math.random()*12;}
+    while(next<c.currentTime+.35){const t=next,s=step%6,bar=Math.floor(step/6),ch=bar%8,notes=CH[ch],end=bar%8===7,rest=bar%16===15;
+      if(s===0){bass(c,t,BASS[ch]);if(bar%2===0)reed(c,t,notes,SP*12);}
+      if(s===2||s===4)strum(c,t+Math.random()*.01,notes,s===2?.03:.024);
+      if(!rest){
+        if(s===0&&Math.random()<.85){mel=nearChord(notes);tine(c,t,SC[mel],.06);}
+        else if(!end&&(s===2||s===4)&&Math.random()<.5){mel=Math.max(0,Math.min(SC.length-1,mel+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)]));tine(c,t,SC[mel],.05);}
+        else if(!end&&s%2===1&&Math.random()<.12){mel=Math.max(0,Math.min(SC.length-1,mel+(Math.random()<.5?-1:1)));tine(c,t,SC[mel],.035);}
+      }
       step++;next+=SP;}}
-  function level(){return S.music&&!document.hidden?.35:0;}
+  function level(){return S.music&&!document.hidden?.38:0;}
   function fade(v,sec){const c=ctx();if(!c)return;const g=out.gain;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(g.value,c.currentTime);g.linearRampToValueAtTime(v,c.currentTime+sec);}
-  function start(){if(!S.music)return;const c=ctx();if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});
-    if(!on){on=true;step=0;next=c.currentTime+.1;birdAt=c.currentTime+4;timer=setInterval(tick,90);tick();}
-    fade(level(),2.5);}
+  function start(){if(!S.music)return;const c=ctx();if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});crackle(c);
+    if(!on){on=true;step=0;next=c.currentTime+.15;timer=setInterval(tick,90);tick();}
+    fade(level(),3);}
   function stop(){const c=ctx();if(!c||!on)return;fade(0,.8);clearInterval(timer);timer=null;on=false;}
   function duck(sec){const c=ctx();if(!c||!on||!S.music)return;const g=out.gain,t=c.currentTime;
     g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.1,t+.15);g.setValueAtTime(.1,t+sec);g.linearRampToValueAtTime(level(),t+sec+1.2);}
@@ -1934,10 +2156,10 @@ let barHue=null;
 function syncBar(){if(!STANDALONE)return;let m=document.querySelector('meta[name="theme-color"]');
   if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);}
   const d=isDark(),inTopic=barHue!=null&&(!$('sess').hidden||!$('done').hidden);
-  m.content=d?'#1d1838':'#E9E6F2';}
+  m.content=d?'#1d1712':'#ecdfc3';}
 function isDark(){return S.theme?S.theme==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);}
 function applyTheme(){const r=document.documentElement;if(S.theme)r.setAttribute('data-theme',S.theme);else r.removeAttribute('data-theme');
-  const d=isDark();r.classList.toggle('isdark',d);setTimeout(()=>{try{syncBar()}catch(e){}},0);document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.content=d?'#0d0d24':'#EDEFF3';if(S.theme)m.removeAttribute('media');});}
+  const d=isDark();r.classList.toggle('isdark',d);setTimeout(()=>{try{syncBar()}catch(e){}},0);document.querySelectorAll('meta[name="theme-color"]').forEach(m=>{m.content=d?'#1d1712':'#ecdfc3';if(S.theme)m.removeAttribute('media');});}
 applyTheme();
 $('themeBtn').onclick=()=>{S.theme=isDark()?'light':'dark';save();applyTheme();SFX.tap();};
 if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyTheme);
@@ -2361,7 +2583,7 @@ function rainConfetti(hue){
   const dpr=Math.min(2,window.devicePixelRatio||1),x=c.getContext('2d');let W=0,H=0;
   const size=()=>{W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;};size();window.addEventListener('resize',size);
   const ok=getComputedStyle(document.documentElement).getPropertyValue('--ok').trim()||'#4fdca5';
-  const cols=[`hsl(${hue} 88% 68%)`,`hsl(${hue+40} 90% 72%)`,`hsl(${hue-45} 85% 70%)`,'#ffd36e','#ffffff',ok];
+  const cols=[`hsl(${hue} 38% 58%)`,`hsl(${hue+40} 40% 62%)`,'#b0442c','#d9a441','#f3e7cc',ok];
   const P=[];
   const spawn=y=>{const w=(3+Math.floor(Math.random()*3)*1.5)*dpr;
     P.push({x:Math.random()*W,y:y==null?-12*dpr:y,vy:(45+Math.random()*55)*dpr,am:(14+Math.random()*26)*dpr,sw:1+Math.random()*1.6,
@@ -2385,7 +2607,7 @@ function sideConfetti(hue){
   const c=document.createElement('canvas');c.className='fx';document.body.appendChild(c);
   const dpr=Math.min(2,window.devicePixelRatio||1),W=c.width=innerWidth*dpr,H=c.height=innerHeight*dpr,x=c.getContext('2d');
   const ok=getComputedStyle(document.documentElement).getPropertyValue('--ok').trim()||'#4fdca5';
-  const cols=[`hsl(${hue} 88% 66%)`,`hsl(${hue+40} 90% 72%)`,`hsl(${hue-45} 85% 68%)`,'#ffd36e','#ffffff',ok];
+  const cols=[`hsl(${hue} 38% 56%)`,`hsl(${hue+40} 40% 62%)`,'#b0442c','#d9a441','#f3e7cc',ok];
   const P=[];
   for(const side of [-1,1])for(let i=0;i<30;i++){
     const w=(3+Math.floor(Math.random()*3)*1.5)*dpr;
