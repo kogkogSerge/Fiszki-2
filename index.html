@@ -769,6 +769,18 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 .gbar{height:10px!important}
 .gbar .sg{height:8px!important;background:#e2bd8e!important}
 .topic::before,.topic .tb{height:5px!important;bottom:9px!important}
+
+/* ===== v9 ===== */
+/* word/explanation rule: a small book flourish, half transparent */
+.face .ex::before,.face .fex::before{width:120px!important;height:14px!important;margin-left:-60px!important;top:-4px!important;border-radius:0!important;filter:none!important;
+  background:color-mix(in srgb,var(--cc) 50%,transparent)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M6 8C20 4 34 10 50 7'/%3E%3Cpath d='M70 7C86 10 100 4 114 8'/%3E%3Ccircle cx='60' cy='7' r='2.3' fill='%23000' stroke='none'/%3E%3Cpath d='M50 7q3-1 4 1M70 7q-3-1-4 1'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M6 8C20 4 34 10 50 7'/%3E%3Cpath d='M70 7C86 10 100 4 114 8'/%3E%3Ccircle cx='60' cy='7' r='2.3' fill='%23000' stroke='none'/%3E%3Cpath d='M50 7q3-1 4 1M70 7q-3-1-4 1'/%3E%3C/svg%3E") center/contain no-repeat}
+/* the diamond sits on the inner frame line, not on the edge */
+.face .fhead::after{top:-9px!important;opacity:.7}
+/* hints left, written on the bulb */
+.hbtn::after{content:attr(data-n);position:absolute;top:4px;right:3px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;
+  background:color-mix(in srgb,var(--cc) 80%,#fff);color:#fff;font:800 10.5px/16px var(--body);text-align:center}
+.hbtn[data-n="0"]::after{background:#c9c0b2}
+.hbtn:disabled{opacity:.55}
 </style>
 </head>
 <body>
@@ -2500,7 +2512,7 @@ window.addEventListener('resize',()=>{if(cur&&!$('sess').hidden){fitText($('fRu'
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(cur&&!$('sess').hidden){fitText($('fRu'));fitText($('bPl'));}});
 
 function paintFront(){
-  const f=$('fFoot'),hb=$('hintBtn');hb.disabled=hintLv>=2;hb.classList.toggle('on',hintLv>0);
+  const f=$('fFoot'),hb=$('hintBtn');hb.disabled=hintLv>=2;hb.dataset.n=String(Math.max(0,2-hintLv));hb.classList.toggle('on',hintLv>0);
   if(hintLv>0)f.innerHTML='<div class="hint" lang="pl" aria-label="Подсказка">'+hintHTML(cur.c.alts[0],hintLv)+'</div>';
   else f.innerHTML='';
 }
