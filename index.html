@@ -454,7 +454,7 @@ body:has(#sess:not([hidden])) .sky{display:none}
    a margin of pale doodles around the card, torn-paper buttons, rounded fonts.
    ===================================================================== */
 :root,:root[data-theme="light"]{
-  --bg:#efe2ca; --surface:#fbf5e9; --ink:#3d3430; --muted:rgba(61,52,48,.6); --line:rgba(61,52,48,.18);
+  --bg:#f5e6cb; --surface:#f5f0e6; --sheet:#f4efe5; --sheetLine:rgba(190,150,105,.55); --ink:#3d3430; --muted:rgba(61,52,48,.6); --line:rgba(61,52,48,.18);
   --accent:#e0743f; --ok:#6f9a4a; --again:#d4853a;
   --display:'Comfortaa',ui-rounded,'Arial Rounded MT Bold',sans-serif;
   --body:'Nunito',ui-rounded,'Segoe UI',system-ui,sans-serif;
@@ -462,13 +462,13 @@ body:has(#sess:not([hidden])) .sky{display:none}
   --strip:#ebe6dc; --strip2:#e4ded2; --stripEdge:rgba(90,70,50,.28);
   --pri:#e58a57; --priInk:#fffaf2; --okInk:#fffaf2;
   --chip:rgba(61,52,48,.06); --track:rgba(61,52,48,.07); --sep:rgba(61,52,48,.2);
-  --doodles:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='none' stroke='%23efd2b0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M25 13Q27 23 37 25Q27 27 25 37Q23 27 13 25Q23 23 25 13Z'/%3E%3Cpath d='M85 34a10 10 0 1 0 20 0a10 10 0 1 0-20 0M95 24q1-6 7-7'/%3E%3Cpath d='M20 107Q22 83 43 85Q42 105 20 107ZM21 106L36 91'/%3E%3Cpath d='M86 102Q100 80 114 102ZM95 102v11h10v-11M96 92h0M104 95h0'/%3E%3Cpath d='M66 74q-8-6-3-11q4-3 6 1q2-4 6-1q5 5-3 11l-3 2z'/%3E%3C/svg%3E"); --divider:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 14' fill='none' stroke='%23e0743f' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M14 6H104M136 6H226M8 6a3 3 0 1 1 3 3M232 6a3 3 0 1 0-3 3M104 6q16 0 16 6q0-6 16-6'/%3E%3Ccircle cx='114' cy='3' r='1.3'/%3E%3Ccircle cx='120' cy='3' r='1.3'/%3E%3Ccircle cx='126' cy='3' r='1.3'/%3E%3C/svg%3E");
+  --doodles:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' fill='none' stroke='%23e9c497' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M25 13Q27 23 37 25Q27 27 25 37Q23 27 13 25Q23 23 25 13Z'/%3E%3Cpath d='M85 34a10 10 0 1 0 20 0a10 10 0 1 0-20 0M95 24q1-6 7-7'/%3E%3Cpath d='M20 107Q22 83 43 85Q42 105 20 107ZM21 106L36 91'/%3E%3Cpath d='M86 102Q100 80 114 102ZM95 102v11h10v-11M96 92h0M104 95h0'/%3E%3Cpath d='M66 74q-8-6-3-11q4-3 6 1q2-4 6-1q5 5-3 11l-3 2z'/%3E%3C/svg%3E"); --divider:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 14' fill='none' stroke='%23e0743f' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M14 6H104M136 6H226M8 6a3 3 0 1 1 3 3M232 6a3 3 0 1 0-3 3M104 6q16 0 16 6q0-6 16-6'/%3E%3Ccircle cx='114' cy='3' r='1.3'/%3E%3Ccircle cx='120' cy='3' r='1.3'/%3E%3Ccircle cx='126' cy='3' r='1.3'/%3E%3C/svg%3E");
   --au1:rgba(240,180,110,.3); --au2:rgba(240,160,110,.25); --au3:rgba(170,190,120,.22); --au4:rgba(230,140,100,.18);
   --gl1:220,140,80; --gl2:225,150,90; --gl3:200,120,70; --okRGB:111,154,74; --againRGB:212,133,58;
   --skyO:1; color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#221c18; --surface:#2d2621; --ink:#f0e5d2; --muted:rgba(240,229,210,.6); --line:rgba(240,229,210,.16);
+  --bg:#221c18; --surface:#2d2621; --sheet:#2f2823; --sheetLine:rgba(240,195,145,.2); --ink:#f0e5d2; --muted:rgba(240,229,210,.6); --line:rgba(240,229,210,.16);
   --accent:#f09a64; --ok:#9fc274; --again:#e8a45a;
   --paper:#2d2621; --page:#312a24; --stroke:rgba(240,229,210,.42); --soft:rgba(240,229,210,.22);
   --strip:#3a322c; --strip2:#352d27; --stripEdge:rgba(0,0,0,.45);
@@ -478,7 +478,7 @@ body:has(#sess:not([hidden])) .sky{display:none}
   --au1:rgba(255,170,90,.16); --au2:rgba(230,130,80,.13); --au3:rgba(150,170,90,.12); --au4:rgba(255,140,90,.1);
   --okRGB:159,194,116; --againRGB:232,164,90; --skyO:1; color-scheme:dark;}}
 :root[data-theme="dark"]{
-  --bg:#221c18; --surface:#2d2621; --ink:#f0e5d2; --muted:rgba(240,229,210,.6); --line:rgba(240,229,210,.16);
+  --bg:#221c18; --surface:#2d2621; --sheet:#2f2823; --sheetLine:rgba(240,195,145,.2); --ink:#f0e5d2; --muted:rgba(240,229,210,.6); --line:rgba(240,229,210,.16);
   --accent:#f09a64; --ok:#9fc274; --again:#e8a45a;
   --paper:#2d2621; --page:#312a24; --stroke:rgba(240,229,210,.42); --soft:rgba(240,229,210,.22);
   --strip:#3a322c; --strip2:#352d27; --stripEdge:rgba(0,0,0,.45);
@@ -491,9 +491,9 @@ body:has(#sess:not([hidden])) .sky{display:none}
 :root{
   --torn:polygon(0.0% 1.0px,4.5% 0.5px,9.1% 2.1px,13.6% 0.2px,18.2% 1.7px,22.7% 1.2px,27.3% 0.2px,31.8% 1.6px,36.4% 0.1px,40.9% 1.4px,45.5% 0.2px,50.0% 0.3px,54.5% 1.4px,59.1% 2.6px,63.6% 0.4px,68.2% 0.7px,72.7% 2.0px,77.3% 3.0px,81.8% 1.8px,86.4% 1.3px,90.9% 3.1px,95.5% 0.1px,100.0% 2.7px,100.0% calc(100% - 0.9px),95.5% calc(100% - 0.5px),90.9% calc(100% - 0.4px),86.4% calc(100% - 1.0px),81.8% calc(100% - 2.6px),77.3% calc(100% - 0.6px),72.7% calc(100% - 1.9px),68.2% calc(100% - 2.0px),63.6% calc(100% - 1.2px),59.1% calc(100% - 1.8px),54.5% calc(100% - 0.2px),50.0% calc(100% - 0.2px),45.5% calc(100% - 0.7px),40.9% calc(100% - 2.2px),36.4% calc(100% - 1.4px),31.8% calc(100% - 1.0px),27.3% calc(100% - 1.9px),22.7% calc(100% - 1.5px),18.2% calc(100% - 1.0px),13.6% calc(100% - 2.5px),9.1% calc(100% - 2.2px),4.5% calc(100% - 0.8px),0.0% calc(100% - 1.8px));
   /* gently uneven corners; the card outline steps through them like hand-drawn frames */
-  --wob1:9px 6px 10px 5px / 6px 10px 5px 9px;
-  --wob2:6px 10px 5px 9px / 9px 5px 10px 6px;
-  --wob3:10px 7px 8px 6px / 7px 9px 6px 10px;
+  --wob1:4px 6px 3px 5px / 5px 3px 6px 4px;
+  --wob2:6px 3px 5px 4px / 3px 6px 4px 5px;
+  --wob3:3px 5px 6px 3px / 6px 4px 3px 5px;
   font-synthesis:none;
 }
 body{font-family:var(--body);font-weight:500;font-size:16.5px}
@@ -503,10 +503,15 @@ h1,h2,.brand,.act b,.sum .n b,.stat b,.sinfo b,.peek,.hint,.comboRow .combo,.don
 
 /* ---------- the room: plain warm paper, a faint lamp glow ---------- */
 body::after{background:var(--bg)}
-body::before{opacity:1!important;background:radial-gradient(120% 75% at 50% 15%,rgba(255,246,228,.7),transparent 65%),radial-gradient(150% 120% at 50% 45%,transparent 60%,rgba(120,80,50,.12)),var(--bg)!important}
+body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%,transparent 65%,rgba(150,100,60,.1)),var(--bg)!important}
 :root.isdark body::before{background:radial-gradient(120% 75% at 50% 15%,rgba(255,180,110,.08),transparent 65%),radial-gradient(150% 120% at 50% 45%,transparent 55%,rgba(0,0,0,.45)),var(--bg)!important}
 .sky{display:none!important}
-.zbg{--zs:22%;--zl:72%;--za:.35;--b1:90%;--b2:88%}
+/* the page margin from the book: pale doodles over cream, on every screen */
+#app::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--doodles) 0 0/96px 96px}
+.zbg{--zs:40%;--zl:80%;--za:.18;--b1:91%;--b2:89%}
+:root:not(.isdark) .zl{background:linear-gradient(180deg,hsl(var(--h) 45% 92%),hsl(calc(var(--h) + 8) 40% 90%))!important;opacity:0}
+:root:not(.isdark) .zl.on{opacity:.35}
+.act:disabled{opacity:1!important}.act:disabled b,.act:disabled small{opacity:.5}
 :root.isdark .zbg{--zs:22%;--zl:34%;--za:.6;--b1:12%;--b2:14%}
 .zl{background:radial-gradient(120% 75% at 50% 15%,rgba(255,246,228,.5),transparent 65%),linear-gradient(180deg,hsl(var(--h) 30% var(--b1)),hsl(calc(var(--h) + 8) 26% var(--b2)) 55%,hsl(var(--h) 28% calc(var(--b1) - 2%)))!important}
 
@@ -515,14 +520,16 @@ body::before{opacity:1!important;background:radial-gradient(120% 75% at 50% 15%,
 .stat,.hard,.wl,.opt,.peek{background:var(--paper)!important;border:1.5px solid var(--stroke)!important;border-radius:var(--wob1)!important;box-shadow:0 2px 0 var(--stripEdge),0 8px 16px -12px rgba(80,50,30,.35)!important}
 
 /* torn paper strips: topics, tiles, buttons */
-.topic,.act,.btn,.seg,.ctrl button{border:0!important;border-radius:2px!important;clip-path:var(--torn);
-  background:linear-gradient(180deg,var(--strip),var(--strip2))!important;box-shadow:inset 0 -3px 0 var(--stripEdge)!important}
-.act.primary,.btn.primary,.ctrl .r{background:linear-gradient(180deg,#eb9566,var(--pri))!important;color:var(--priInk)!important;box-shadow:inset 0 -3px 0 rgba(120,50,20,.3)!important}
-:root.isdark .act.primary,:root.isdark .btn.primary{background:linear-gradient(180deg,#d98050,var(--pri))!important}
+.topic,.act,.btn,.seg,.ctrl button,.stat,.hard,.wl,.opt,.peek{border:1.5px solid var(--sheetLine)!important;border-radius:3px 5px 3px 4px/4px 3px 5px 3px!important;clip-path:none;
+  background:var(--sheet)!important;box-shadow:0 1px 0 rgba(160,115,70,.1),0 8px 16px -12px rgba(120,80,40,.35)!important}
+:root.isdark .topic,:root.isdark .act,:root.isdark .btn,:root.isdark .seg,:root.isdark .stat,:root.isdark .hard,:root.isdark .wl,:root.isdark .opt,:root.isdark .peek{box-shadow:0 8px 16px -10px rgba(0,0,0,.5)!important}
+:root.isdark .topic,:root.isdark .act:not(.primary),:root.isdark .btn:not(.primary),:root.isdark .seg,:root.isdark .stat,:root.isdark .hard,:root.isdark .wl,:root.isdark .opt,:root.isdark .peek,:root.isdark .face{background:var(--sheet)!important}
+.act.primary,.btn.primary,.ctrl .r{background:var(--pri)!important;color:var(--priInk)!important;border-color:rgba(160,70,30,.45)!important}
+
 .ctrl .r.ok{background:var(--ok)!important}
 /* the strips cast a soft shadow on the page (clip-path cuts box-shadow, so it lives on the parent) */
-.topics .row,.acts,.dact,.lfoot,.home-in .top .tr{filter:drop-shadow(0 3px 3px rgba(80,50,30,.16))}
-:root.isdark .topics .row,:root.isdark .acts,:root.isdark .dact,:root.isdark .lfoot{filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+
+
 .topics li:nth-child(3n+1) .topic{rotate:-.5deg}
 .topics li:nth-child(3n+2) .topic{rotate:.4deg}
 .topics li:nth-child(3n) .topic{rotate:-.15deg}
@@ -531,14 +538,14 @@ body::before{opacity:1!important;background:radial-gradient(120% 75% at 50% 15%,
 
 /* press: the strip is pushed into the page */
 .topic,.act,.btn,.seg button,.ctrl button{transition:translate .07s ease,box-shadow .07s ease,background-color .15s,color .15s!important}
-.topic:active,.act:active:not(:disabled),.btn:active,.ctrl button:active:not(:disabled){transform:none!important;translate:0 2px;box-shadow:inset 0 -1px 0 var(--stripEdge)!important}
+.topic:active,.act:active:not(:disabled),.btn:active,.ctrl button:active:not(:disabled){transform:none!important;translate:0 2px;box-shadow:0 2px 5px -4px rgba(120,80,40,.4)!important}
 .icon{border-radius:50%}
 .icon:active,.tlist:active{transform:none!important;translate:0 2px;background:var(--chip)}
 
 /* ---------- home ---------- */
 .brand{font-size:25px;gap:10px;color:var(--accent)}
 .flag{width:16px;height:16px;border:1.5px solid var(--stroke);box-shadow:none;background:linear-gradient(#fdfaf3 50%,#d9473a 50%)}
-.seg{padding:3px;clip-path:none;border-radius:var(--wob2)!important}
+.seg{padding:3px}
 .seg button{font-size:14px;color:var(--muted);padding:6px 12px;border-radius:var(--wob3)}
 .seg button[aria-pressed="true"]{background:var(--pri)!important;color:var(--priInk)!important}
 .sum .n b{font-size:46px;color:var(--ink)}
@@ -559,12 +566,11 @@ body::before{opacity:1!important;background:radial-gradient(120% 75% at 50% 15%,
 .gbar .sg.lose i{background:var(--again)!important}
 
 /* ---------- the card: a storybook page — sketched outline, a margin of pale doodles, a thin orange frame ---------- */
-.face{border:1.6px solid var(--stroke)!important;border-radius:var(--wob1);
-  background:linear-gradient(var(--page),var(--page)) center/calc(100% - 64px) calc(100% - 64px) no-repeat,var(--doodles) 4px 4px/66px 66px,var(--paper)!important;
-  box-shadow:0 3px 0 var(--stripEdge),0 18px 28px -18px rgba(80,50,30,.45),var(--glowSh,0 0 0 0 transparent)!important;
-  padding:40px 38px 40px!important;animation:boil .5s steps(1) infinite}
-:root.isdark .face{box-shadow:0 3px 0 var(--stripEdge),0 18px 28px -14px rgba(0,0,0,.6),var(--glowSh,0 0 0 0 transparent)!important}
-.face::after{content:'';position:absolute;inset:32px;border:1.4px solid var(--accent);opacity:.55;border-radius:3px;pointer-events:none}
+.face{border:1.6px solid var(--sheetLine)!important;border-radius:var(--wob1);background:var(--sheet)!important;
+  box-shadow:0 1px 0 rgba(160,115,70,.1),0 18px 30px -18px rgba(120,80,40,.45),var(--glowSh,0 0 0 0 transparent)!important;
+  padding:20px 22px 22px!important;animation:boil .5s steps(1) infinite}
+:root.isdark .face{box-shadow:0 18px 28px -14px rgba(0,0,0,.6),var(--glowSh,0 0 0 0 transparent)!important}
+.face::after{content:'';position:absolute;inset:-1.6px;border:1.6px solid transparent;border-radius:inherit;pointer-events:none}
 @keyframes boil{0%{border-radius:var(--wob1)}33%{border-radius:var(--wob2)}66%{border-radius:var(--wob3)}}
 .face::before{background:conic-gradient(from var(--ang),#f0b060,#e0743f,#8fb060,#e8a45a,#f0b060)!important;border-radius:inherit}
 .fhead{color:var(--muted)}
@@ -578,10 +584,10 @@ body::before{opacity:1!important;background:radial-gradient(120% 75% at 50% 15%,
 .ex{padding-top:16px}.fex{padding-top:15px}
 .ex .xd i{background:var(--accent)}
 .hw .g{border-bottom:2px solid var(--soft)}
-.hbtn{right:36px;bottom:36px}
+.hbtn{right:10px;bottom:10px}
 .peek{border-radius:var(--wob3)!important;font-family:var(--body);font-weight:800}
-.wrap[data-lean="r"] .face{border-color:var(--ok)!important;box-shadow:inset 0 0 0 3px var(--ok),0 3px 0 var(--stripEdge)!important}
-.wrap[data-lean="l"] .face{border-color:var(--again)!important;box-shadow:inset 0 0 0 3px var(--again),0 3px 0 var(--stripEdge)!important}
+.wrap[data-lean="r"] .face{border-color:var(--ok)!important;box-shadow:inset 0 0 0 3px var(--ok)!important}
+.wrap[data-lean="l"] .face{border-color:var(--again)!important;box-shadow:inset 0 0 0 3px var(--again)!important}
 .wrap[data-lean="r"] .face::after{border-color:var(--ok)}
 .wrap[data-lean="l"] .face::after{border-color:var(--again)}
 .art.shine{filter:drop-shadow(0 0 8px rgba(255,190,110,.5))}
