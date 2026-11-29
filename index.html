@@ -811,6 +811,10 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 @media (max-height:700px){.face .art.pic{width:180px;height:180px}}
 
 .topic .ic.hd{image-rendering:auto!important;width:62px;height:62px;margin:-10px -3px;object-fit:contain}
+
+/* the swipe answer bubble floats over the card (a later rule had made it a flex item that pushed the card left) */
+.peek{position:absolute!important}
+.scroll{overflow-x:hidden}
 </style>
 </head>
 <body>
