@@ -2872,6 +2872,22 @@ function sideConfetti(hue){
   document.addEventListener('visibilitychange',()=>{if(document.hidden){run=false;}else if(!run){run=true;last=performance.now();requestAnimationFrame(frame);}});
 })();
 
+
+/* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
+const APP_VER='20261130021937';
+(function(){
+  let lastCheck=0;
+  async function check(){
+    if(Date.now()-lastCheck<20000)return;lastCheck=Date.now();
+    try{const r=await fetch('index.html?check='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+      const m=(await r.text()).match(/APP_[V]ER='(\d+)'/);
+      if(m&&m[1]!==APP_VER){const u=new URL(location.href);u.searchParams.set('v',m[1]);location.replace(u.href);}
+    }catch(e){}
+  }
+  setTimeout(check,1500);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+  addEventListener('pageshow',e=>{if(e.persisted)check();});
+})();
 renderHome();show('home');
 setTimeout(()=>{Object.values(EXPICS).forEach(a=>loadPic(a[0]));Object.values(TOPIC_PIC).forEach(loadPic);},800);
 </script>
