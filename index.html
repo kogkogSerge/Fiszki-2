@@ -143,6 +143,7 @@ h1,h2{font-family:var(--display);text-wrap:balance;margin:0;font-weight:600}
 .wl li:first-child{border-top:0}
 .wl li.tap{background:var(--chip);transition:none}
 .wl img{width:40px;height:40px;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;image-rendering:pixelated}
+.wl img.hd{width:44px;height:44px;margin:-2px;image-rendering:auto;object-fit:contain}
 .wl .p{font-weight:600;font-family:var(--display);overflow-wrap:anywhere}
 .wl .q{color:var(--muted);overflow-wrap:anywhere}
 .wl .st{width:7px;height:7px;border-radius:50%}
@@ -2525,7 +2526,7 @@ function openList(ti){try{setCC(ti);}catch(e){}
   /* sprites are drawn a few at a time so the list opens instantly */
   const imgs=[...$('wl').querySelectorAll('img')],job=++listJob;let n=0;
   (function batch(){if(job!==listJob)return;const t0=performance.now();
-    while(n<items.length&&performance.now()-t0<10){try{imgs[n].src=ART.url(artFor(items[n]),40);}catch(e){}n++;}
+    while(n<items.length&&performance.now()-t0<10){try{{const xp=typeof EXPICS!=='undefined'&&EXPICS[items[n].key];if(xp){imgs[n].src=xp[0];imgs[n].classList.add('hd');}else imgs[n].src=ART.url(artFor(items[n]),40);}}catch(e){}n++;}
     if(n<items.length)requestAnimationFrame(batch);})();
 }
 $('wl').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const c=pool(listTi)[+li.dataset.i];if(!c)return;
