@@ -825,12 +825,15 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 @media (max-height:640px){.face .art.pic{width:128px!important;height:128px!important}}
 
 /* home: start a little lower, clear of the light haze at the top */
-.home-in{padding-top:34px!important}
+.home-in{padding-top:28px!important}
 /* progress on the home total and in topics a touch darker (the strips in the topic cells stay as they are) */
 .home-in .bar,.gbar .sg{background:#cdb994!important}
 .gbar .sg{background:#d2a873!important}
 .home-in .bar i,.gbar .sg i{background:linear-gradient(180deg,rgba(40,70,20,.22),transparent 22%,transparent 78%,rgba(40,70,20,.22)),#6e9a47!important}
 .gbar .sg.lose i{background:linear-gradient(180deg,rgba(110,50,10,.22),transparent 22%,transparent 78%,rgba(110,50,10,.22)),#c9822f!important}
+
+/* inner screens (topic, word list): header starts a little lower too, like home */
+.shead{padding-top:18px!important}
 </style>
 </head>
 <body>
@@ -2882,7 +2885,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130090446';
+const APP_VER='20261130090701';
 (function(){
   let lastCheck=0;
   async function check(){
