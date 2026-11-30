@@ -899,7 +899,7 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 
 /* the diamond on top of the card: solid, drawn over the frame line */
 .face .fhead{z-index:2}
-.face .fhead::after{opacity:1!important;filter:none!important}
+.face .fhead::after{opacity:1!important;filter:none!important;background:color-mix(in srgb,var(--cc) 40%,#f8f4ec)!important}
 
 /* coins sit at the top right, next to the music button */
 .shead .rgt{align-items:center}
@@ -2983,7 +2983,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130121021';
+const APP_VER='20261130142035';
 (function(){
   let lastCheck=0;
   async function check(){
