@@ -944,7 +944,6 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
     <div class="sum">
       <div class="n"><b id="sumN">0</b><span id="sumT"></span></div>
       <div class="bar"><i id="sumBar"></i></div>
-      <div class="purse"><em class="wallet" aria-label="Монетки"><i class="coin"></i><span class="cN">0</span></em><em class="wallet wh" aria-label="Подсказки"><svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22h6M10 25h4"/><path d="M12 2a8 8 0 0 0-4.8 14.4c.7.6 1.2 1.4 1.2 2.3V19.5h7.2v-.8c0-.9.5-1.7 1.2-2.3A8 8 0 0 0 12 2z"/></svg><span class="hN">5</span></em></div>
     </div>
     <div class="acts">
       <button class="act primary" id="mixBtn"><b>Микс</b><small id="mixSub"></small></button>
@@ -2208,7 +2207,7 @@ const EVERY=T.flatMap(t=>t.list.concat(t.phr));
 const KEY='fiszki-b1-v1';
 let S={w:{},mode:'w',voice:true,sfx:true,music:true,fx:false,game:true};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object'){S=Object.assign(S,o);S.w=S.w||{};}}catch(e){}
-S.sfx=true;S.fx=false;if(typeof S.coins!=='number')S.coins=0;if(typeof S.hints!=='number')S.hints=5;if(S.music===undefined)S.music=true;
+S.sfx=true;S.fx=false;if(!S.wal||typeof S.wal!=='object')S.wal={};delete WAL().coins;delete WAL().hints;if(S.music===undefined)S.music=true;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 const known=c=>!!(S.w[c.key]&&S.w[c.key].s===1);
 const isRev=c=>!!(S.w[c.key]&&S.w[c.key].s===0);
@@ -2554,6 +2553,7 @@ function start(title,cards,mixed,hue){
   $('voiceBtn').setAttribute('aria-pressed',String(!!S.voice));
   SFX.pop();
   show('sess');busy=false;
+  {const ids=[...new Set(cards.map(c=>T[c.ti].id))];ses.wkey=ids.length===1&&!mixed?'t'+ids[0]:'mix';}
   ses.shopAt=cards.length>=8?Math.ceil(cards.length/2):0;ses.shopSeen=false;ses.coins=0;
   ses.game=true;$('sess').classList.add('game-on');RUN.reset(ses.total,ses.hue,ses.shopAt);
     updWallet();
@@ -2685,7 +2685,7 @@ window.addEventListener('resize',()=>{if(cur&&!$('sess').hidden){fitText($('fRu'
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(cur&&!$('sess').hidden){fitText($('fRu'));fitText($('bPl'));}});
 
 function paintFront(){
-  const f=$('fFoot'),hb=$('hintBtn');hb.disabled=hintLv>=2;hb.dataset.n=String(S.hints);hb.classList.toggle('on',hintLv>0);
+  const f=$('fFoot'),hb=$('hintBtn');hb.disabled=hintLv>=2;hb.dataset.n=String(WAL().hints);hb.classList.toggle('on',hintLv>0);
   if(hintLv>0)f.innerHTML='<div class="hint" lang="pl" aria-label="Подсказка">'+hintHTML(cur.c.alts[0],hintLv)+'</div>';
   else f.innerHTML='';
 }
@@ -2698,7 +2698,7 @@ function paintCtrl(){
   L.className='l';M.className='m';R.className='r';L.disabled=M.disabled=R.disabled=false;
   if(state==='front'){
     L.textContent='Не знаю';
-    M.textContent=(hintLv===0?'Подсказка':'Ещё буквы')+' · '+S.hints;M.disabled=hintLv>=2;
+    M.textContent=(hintLv===0?'Подсказка':'Ещё буквы')+' · '+WAL().hints;M.disabled=hintLv>=2;
     R.textContent='Показать';
   }else if(state==='back'){
     L.textContent='Не знал';L.classList.add('hide');L.disabled=true;M.innerHTML=SPK+'Слушать';R.textContent='Знал';R.classList.add('ok','hide');R.disabled=true;
@@ -2769,8 +2769,8 @@ function onMid(){if(busy)return;
   if(state==='front')useHint();
   else play(cur.c.alts[0]);}
 function useHint(){if(state!=='front'||hintLv>=2)return;
-  if(S.hints<=0){toast('Подсказки кончились. Их можно купить в лавке на полпути');restartAnim($('hintBtn'),'shake');SFX.bad();return;}
-  S.hints--;save();hintLv++;SFX.hint();paintFront();paintCtrl();updWallet();}
+  if(WAL().hints<=0){toast('Подсказки кончились. Их можно купить в лавке на полпути');restartAnim($('hintBtn'),'shake');SFX.bad();return;}
+  WAL().hints--;save();hintLv++;SFX.hint();paintFront();paintCtrl();updWallet();}
 function onRight(){if(busy)return;if(state==='front')flip(false);else if(state==='back')answer(true);else answer(false);}
 $('bL').onclick=onLeft;$('bM').onclick=onMid;$('bR').onclick=onRight;
 $('exitBtn').onclick=()=>{stopAudio();RUN.clear();busy=false;stopEx();SFX.tap();ses=null;renderHome();show('home');};
@@ -2994,7 +2994,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130142257';
+const APP_VER='20261130145745';
 (function(){
   let lastCheck=0;
   async function check(){
@@ -3009,11 +3009,12 @@ const APP_VER='20261130142257';
   addEventListener('pageshow',e=>{if(e.persisted)check();});
 })();
 
-/* ---------- coins, the hint stock and the roadside shop ---------- */
+/* ---------- coins, the hint stock and the roadside shop (each topic keeps its own purse) ---------- */
+function WAL(){let k='_';try{k=(ses&&ses.wkey)||'_';}catch(e){}return S.wal[k]||(S.wal[k]={coins:0,hints:5});}
 document.body.appendChild($('shop'));
-function updWallet(){document.querySelectorAll('.cN').forEach(e=>e.textContent=S.coins);document.querySelectorAll('.hN').forEach(e=>e.textContent=S.hints);
-  const hb=$('hintBtn');if(hb)hb.dataset.n=String(S.hints);document.querySelectorAll('.buy').forEach(b=>b.classList.toggle('poor',S.coins<+b.dataset.p));}
-function addCoins(n){S.coins+=n;if(ses)ses.coins=(ses.coins||0)+n;save();
+function updWallet(){document.querySelectorAll('.cN').forEach(e=>e.textContent=WAL().coins);document.querySelectorAll('.hN').forEach(e=>e.textContent=WAL().hints);
+  const hb=$('hintBtn');if(hb)hb.dataset.n=String(WAL().hints);document.querySelectorAll('.buy').forEach(b=>b.classList.toggle('poor',WAL().coins<+b.dataset.p));}
+function addCoins(n){WAL().coins+=n;if(ses)ses.coins=(ses.coins||0)+n;save();
   const w=$('sWallet');if(w&&!$('sess').hidden){const r=w.getBoundingClientRect(),f=document.createElement('div');f.className='coinfx';f.textContent='+'+n;
     f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.bottom+4)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1100);
     restartAnim(w,'pop');}
@@ -3027,8 +3028,8 @@ function closeShop(){const sh=$('shop');if(sh.hidden)return;sh.classList.remove(
   const m=$('shopMark');if(m){m.classList.remove('here');m.classList.add('done');}
   const cb=shopDone;shopDone=null;if(cb)setTimeout(cb,RM?0:200);}
 document.querySelectorAll('.buy').forEach(b=>b.onclick=()=>{const p=+b.dataset.p,n=+b.dataset.n;
-  if(S.coins<p){restartAnim(b,'shake');SFX.bad();toast('Не хватает монеток: нужно '+p);return;}
-  S.coins-=p;S.hints+=n;save();updWallet();SFX.buy();restartAnim(b,'pop');});
+  if(WAL().coins<p){restartAnim(b,'shake');SFX.bad();toast('Не хватает монеток: нужно '+p);return;}
+  WAL().coins-=p;WAL().hints+=n;save();updWallet();SFX.buy();restartAnim(b,'pop');});
 $('shopGo').onclick=()=>{SFX.tap();closeShop();};
 updWallet();
 renderHome();show('home');
