@@ -894,8 +894,20 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 .shop{position:fixed!important;z-index:60}
 .shop-go{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center}
 
-.shead{grid-template-columns:minmax(90px,1fr) minmax(0,auto) minmax(90px,1fr)!important}
+.shead{grid-template-columns:minmax(100px,1fr) minmax(0,auto) minmax(100px,1fr)!important}
 .sline{white-space:nowrap}
+
+/* the diamond on top of the card: solid, drawn over the frame line */
+.face .fhead{z-index:2}
+.face .fhead::after{opacity:1!important;filter:none!important}
+
+/* coins sit at the top right, next to the music button */
+.shead .rgt{align-items:center}
+.wallet.top{margin-right:2px;padding:4px 10px 4px 4px;font-size:14px}
+.shead{grid-template-columns:minmax(100px,1fr) minmax(0,auto) minmax(100px,1fr)!important}
+.shead .rgt{flex-wrap:wrap;justify-content:flex-end;row-gap:2px}
+.shead .rgt .brk{flex-basis:100%;height:0}
+.wallet.top{margin:-7px 4px 0 0;padding:2px 9px 2px 3px;font-size:13px}
 </style>
 </head>
 <body>
@@ -940,11 +952,12 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
   <div class="aura" id="aura" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
   <header class="shead">
     <button class="icon" id="exitBtn" aria-label="К темам"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="sinfo"><b id="sTitle"></b><span class="sline"><span id="sCount"></span><em class="wallet mini" id="sWallet" aria-label="Монетки"><i class="coin"></i><span class="cN">0</span></em></span></div>
+    <div class="sinfo"><b id="sTitle"></b><span class="sline"><span id="sCount"></span></span></div>
     <div class="rgt">
     <button class="icon" id="fxBtn" aria-pressed="false" aria-label="Эффекты за серию"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M11 3l1.9 5.6L18.5 10.5l-5.6 1.9L11 18l-1.9-5.6L3.5 10.5l5.6-1.9z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></button>
     <button class="icon mus" id="musicBtn" aria-pressed="true" aria-label="Фоновая музыка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="x" d="M3 3l18 18"/></svg></button>
     <button class="icon" id="voiceBtn" aria-pressed="true" aria-label="Озвучивать ответ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <span class="brk"></span><em class="wallet top" id="sWallet" aria-label="Монетки"><i class="coin"></i><span class="cN">0</span></em>
     </div>
   </header>
   <div class="bar sbar"><i id="sBar"></i></div>
@@ -2970,7 +2983,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130104703';
+const APP_VER='20261130121021';
 (function(){
   let lastCheck=0;
   async function check(){
