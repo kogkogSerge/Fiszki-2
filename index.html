@@ -819,6 +819,10 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 /* back: no hint there, so the text group sits in the middle of the grey box; room at the bottom only when the "comes back" note shows */
 .face.back .ftxt{padding-bottom:16px!important}
 .face.back:has(.ffoot:not(:empty)) .ftxt{padding-bottom:62px!important}
+
+/* hand-drawn pictures a bit smaller, so the grey text box is as tall as on the other topics */
+.face .art.pic{width:160px!important;height:160px!important}
+@media (max-height:640px){.face .art.pic{width:128px!important;height:128px!important}}
 </style>
 </head>
 <body>
