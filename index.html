@@ -815,6 +815,10 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 /* the swipe answer bubble floats over the card (a later rule had made it a flex item that pushed the card left) */
 .peek{position:absolute!important}
 .scroll{overflow-x:hidden}
+
+/* back: no hint there, so the text group sits in the middle of the grey box; room at the bottom only when the "comes back" note shows */
+.face.back .ftxt{padding-bottom:16px!important}
+.face.back:has(.ffoot:not(:empty)) .ftxt{padding-bottom:62px!important}
 </style>
 </head>
 <body>
