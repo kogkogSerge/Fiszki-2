@@ -838,6 +838,64 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 /* inner screens: the topic title sits on the same line as the round nav buttons */
 .shead{align-items:start!important}
 .shead .sinfo{padding-top:9px}
+
+/* ===== coins, hint stock, the roadside shop ===== */
+.coin{display:inline-block;flex:none;width:16px;height:16px;border-radius:50%;vertical-align:-3px;
+  background:radial-gradient(circle at 35% 30%,#fff1b8,#f3c34f 45%,#cf8f1e);box-shadow:inset 0 0 0 1.4px #b47a16,inset 0 0 0 3.2px rgba(255,236,170,.6)}
+.wallet{display:inline-flex;align-items:center;gap:5px;font:800 14px/1 var(--body);font-style:normal;color:#6f4f16;background:#fbf4e2;border:1.5px solid var(--sheetLine);border-radius:999px;padding:3px 10px 3px 4px;white-space:nowrap}
+.wallet.wh{color:#5a4a3e;padding-left:6px}.wallet.wh svg{width:14px;height:16px;color:#b9852a}
+.shead .lft{display:flex;align-items:center;gap:6px;min-width:0}
+.shead .lft .wallet{margin-top:0}
+.purse{display:flex;gap:8px;margin-top:10px}
+.wallet.pop{animation:wpop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes wpop{40%{transform:scale(1.18)}}
+.coinfx{position:fixed;z-index:80;transform:translateX(-50%);font:800 15px var(--body);color:#c58a16;text-shadow:0 1px 0 #fff8e0,0 0 6px rgba(255,240,200,.9);pointer-events:none;animation:cfx 1.1s ease-out forwards}
+@keyframes cfx{0%{opacity:0;transform:translate(-50%,6px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-26px)}}
+.hbtn[data-n="0"]::after{color:#b9ae9e!important}
+.toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);transform:translate(-50%,10px);z-index:40;max-width:min(320px,86vw);text-align:center;
+  background:#fbf4e2;border:1.5px solid var(--sheetLine);border-radius:12px;padding:9px 14px;font:700 14px/1.3 var(--body);color:#5a4a3e;box-shadow:0 10px 22px -12px rgba(90,55,30,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* the shop sign on the road */
+.gbar{position:relative}
+.shopmark{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;display:grid;place-items:center;z-index:3;
+  background:#fbf3df;border:1.8px solid #c9873f;color:#b4622a;box-shadow:0 2px 5px -2px rgba(90,55,30,.45)}
+.shopmark svg{width:15px;height:15px}
+.shopmark.here{animation:wpop .5s cubic-bezier(.3,1.6,.5,1);background:#ffe7b0}
+.shopmark.done{background:#e9dfcc;border-color:#bfae92;color:#9c8b72}
+/* the shop itself */
+.shop[hidden]{display:none!important}
+.shop{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:rgba(70,48,25,.28);opacity:0;transition:opacity .25s}
+.shop.on{opacity:1}
+.shop-in{position:relative;width:min(340px,100%);background:radial-gradient(120% 70% at 30% 0%,#fffdf8,transparent 60%),#f8f4ec;border:1.6px solid var(--sheetLine);border-radius:16px;
+  padding:16px 18px 18px;text-align:center;box-shadow:0 22px 40px -20px rgba(70,40,15,.6);transform:translateY(14px) rotate(-1deg);transition:transform .32s cubic-bezier(.2,.9,.3,1)}
+.shop.on .shop-in{transform:none}
+.shop-in::after{content:'';position:absolute;inset:7px;border:1.6px solid color-mix(in srgb,#c9873f 45%,transparent);border-radius:10px;pointer-events:none}
+.keeper{width:118px;height:118px;object-fit:contain;margin:-4px auto 0;display:block}
+.shop-in h3{margin:2px 0 2px;font:700 22px var(--display);color:var(--accent)}
+.shop-sub{margin:0 0 10px;color:var(--muted);font-size:14px}
+.shop-purse{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+.goods{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.goods li{display:flex;align-items:center;gap:10px;text-align:left;background:#efeae0;border-radius:12px;padding:8px 8px 8px 10px}
+.gi{flex:none;width:40px;height:40px;border-radius:50%;background:#fbf4e2;border:1.5px solid var(--sheetLine);display:grid;place-items:center;color:#b9852a;position:relative}
+.gi svg{width:18px;height:21px}.gi b{position:absolute;right:-6px;bottom:-4px;font:800 11px var(--body);color:#fff;background:#c9873f;border-radius:8px;padding:1px 4px}
+.gt{flex:1;min-width:0;display:flex;flex-direction:column}.gt b{font-weight:800}.gt small{color:var(--muted);font-size:12.5px}
+.buy{flex:none;display:inline-flex;align-items:center;gap:5px;font:800 15px var(--body);color:#fff;background:var(--pri);border:0;border-radius:999px;padding:8px 12px;cursor:pointer;box-shadow:inset 0 -2px 0 rgba(120,50,20,.3)}
+.buy:active{translate:0 1px}
+.buy.poor{background:#cfc6b6;box-shadow:none}
+.buy.pop{animation:wpop .4s cubic-bezier(.3,1.6,.5,1)}
+.buy.shake,.hbtn.shake{animation:shk .35s}
+@keyframes shk{20%{translate:-4px 0}40%{translate:4px 0}60%{translate:-3px 0}80%{translate:2px 0}}
+.shop-go{width:100%;justify-content:center}
+.shop-go b{font-size:17px}
+
+.sline{display:inline-flex;align-items:center;gap:7px;justify-content:center}
+.wallet.mini{font-size:12.5px;padding:1px 8px 1px 2px;gap:4px;border-width:1.2px}
+.wallet.mini .coin{width:14px;height:14px}
+.shop{position:fixed!important;z-index:60}
+.shop-go{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center}
+
+.shead{grid-template-columns:minmax(90px,1fr) minmax(0,auto) minmax(90px,1fr)!important}
+.sline{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -867,6 +925,7 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
     <div class="sum">
       <div class="n"><b id="sumN">0</b><span id="sumT"></span></div>
       <div class="bar"><i id="sumBar"></i></div>
+      <div class="purse"><em class="wallet" aria-label="Монетки"><i class="coin"></i><span class="cN">0</span></em><em class="wallet wh" aria-label="Подсказки"><svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22h6M10 25h4"/><path d="M12 2a8 8 0 0 0-4.8 14.4c.7.6 1.2 1.4 1.2 2.3V19.5h7.2v-.8c0-.9.5-1.7 1.2-2.3A8 8 0 0 0 12 2z"/></svg><span class="hN">5</span></em></div>
     </div>
     <div class="acts">
       <button class="act primary" id="mixBtn"><b>Микс</b><small id="mixSub"></small></button>
@@ -881,7 +940,7 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
   <div class="aura" id="aura" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
   <header class="shead">
     <button class="icon" id="exitBtn" aria-label="К темам"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <div class="sinfo"><b id="sTitle"></b><span id="sCount"></span></div>
+    <div class="sinfo"><b id="sTitle"></b><span class="sline"><span id="sCount"></span><em class="wallet mini" id="sWallet" aria-label="Монетки"><i class="coin"></i><span class="cN">0</span></em></span></div>
     <div class="rgt">
     <button class="icon" id="fxBtn" aria-pressed="false" aria-label="Эффекты за серию"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M11 3l1.9 5.6L18.5 10.5l-5.6 1.9L11 18l-1.9-5.6L3.5 10.5l5.6-1.9z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></button>
     <button class="icon mus" id="musicBtn" aria-pressed="true" aria-label="Фоновая музыка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="x" d="M3 3l18 18"/></svg></button>
@@ -890,6 +949,18 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
   </header>
   <div class="bar sbar"><i id="sBar"></i></div>
   <div class="gbar" id="gbar" aria-hidden="true"></div>
+  <div class="shop" id="shop" hidden><div class="shop-in" role="dialog" aria-modal="true" aria-labelledby="shopH">
+    <img class="keeper" src="pics/0/36.webp" alt="">
+    <h3 id="shopH">Лавка у дороги</h3>
+    <p class="shop-sub">Привал на полпути. Загляни, пригодится!</p>
+    <div class="shop-purse"><em class="wallet"><i class="coin"></i><span class="cN">0</span></em><em class="wallet wh"><svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22h6M10 25h4"/><path d="M12 2a8 8 0 0 0-4.8 14.4c.7.6 1.2 1.4 1.2 2.3V19.5h7.2v-.8c0-.9.5-1.7 1.2-2.3A8 8 0 0 0 12 2z"/></svg><span class="hN">0</span></em></div>
+    <ul class="goods">
+      <li><span class="gi"><svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22h6M10 25h4"/><path d="M12 2a8 8 0 0 0-4.8 14.4c.7.6 1.2 1.4 1.2 2.3V19.5h7.2v-.8c0-.9.5-1.7 1.2-2.3A8 8 0 0 0 12 2z"/></svg></span><span class="gt"><b>Подсказка</b><small>+1 к запасу</small></span><button class="buy" data-n="1" data-p="5">5 <i class="coin"></i></button></li>
+      <li><span class="gi"><svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22h6M10 25h4"/><path d="M12 2a8 8 0 0 0-4.8 14.4c.7.6 1.2 1.4 1.2 2.3V19.5h7.2v-.8c0-.9.5-1.7 1.2-2.3A8 8 0 0 0 12 2z"/></svg><b>×3</b></span><span class="gt"><b>Связка подсказок</b><small>+3 к запасу, выгоднее</small></span><button class="buy" data-n="3" data-p="12">12 <i class="coin"></i></button></li>
+    </ul>
+    <button class="act primary shop-go" id="shopGo"><b>Идти дальше</b></button>
+  </div></div>
+  <div class="toast" id="toast" aria-live="polite"></div>
   <div class="comboRow" id="comboRow" aria-live="polite"><b class="combo" id="combo"></b></div>
   <div class="stage">
     <div class="wrap" id="wrap">
@@ -2117,7 +2188,7 @@ const EVERY=T.flatMap(t=>t.list.concat(t.phr));
 const KEY='fiszki-b1-v1';
 let S={w:{},mode:'w',voice:true,sfx:true,music:true,fx:false,game:true};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object'){S=Object.assign(S,o);S.w=S.w||{};}}catch(e){}
-S.sfx=true;S.fx=false;if(S.music===undefined)S.music=true;
+S.sfx=true;S.fx=false;if(typeof S.coins!=='number')S.coins=0;if(typeof S.hints!=='number')S.hints=5;if(S.music===undefined)S.music=true;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 const known=c=>!!(S.w[c.key]&&S.w[c.key].s===1);
 const isRev=c=>!!(S.w[c.key]&&S.w[c.key].s===0);
@@ -2193,6 +2264,8 @@ const SFX=(()=>{
     good(){tine(523,.045,0,1.2);tine(784,.04,.1,1.5);},
     bad(){wood(240,.055);wood(190,.05,.12);},
     hint(){tine(659,.025,0,.7);tine(880,.02,.08,.8);},
+    coin(){tine(988,.026,0,.5);tine(1319,.022,.07,.7);},
+    buy(){wood(300,.05);tine(784,.035,.05,.8);tine(1047,.03,.13,1);tine(1319,.026,.21,1.2);},
     swish(){nz(.26,.04,'bandpass',1400,500,.6,0,.07,true);},
     done(){[392,494,587,784].forEach((f,i)=>tine(f,.04,i*.14,1.6));},
     combo(){[523,659,784].forEach((f,i)=>tine(f,.022,i*.1,1));},
@@ -2265,7 +2338,7 @@ function restartAnim(el,cls){if(RM||!el)return;el.classList.remove(cls);void el.
   if(cls==='enter'||cls==='lift')el.addEventListener('animationend',function f(e){if(e.target!==el)return;el.classList.remove(cls);el.removeEventListener('animationend',f);});}
 
 /* ================= SCREENS ================= */
-function show(id){if(id==='home')$('app').style.removeProperty('--bgx');if(id!=='done')stopRain();setTimeout(()=>{try{syncBar()}catch(e){}},0);['home','sess','done','list'].forEach(s=>{const el=$(s),on=s===id,was=!el.hidden;el.hidden=!on;if(on&&!was)restartAnim(el,'enter');});}
+function show(id){if(id!=='sess'){const sh=$('shop');if(sh&&!sh.hidden){sh.hidden=true;sh.classList.remove('on');shopDone=null;}}if(id==='home')$('app').style.removeProperty('--bgx');if(id!=='done')stopRain();setTimeout(()=>{try{syncBar()}catch(e){}},0);['home','sess','done','list'].forEach(s=>{const el=$(s),on=s===id,was=!el.hidden;el.hidden=!on;if(on&&!was)restartAnim(el,'enter');});}
 
 /* ---------- home ---------- */
 const MIX=20;
@@ -2277,7 +2350,7 @@ function loadIco(src,M){const im=new Image();im.onload=async()=>{const cv=docume
   const cur=S.mode==='p'?ICOP:ICO;if(cur===M)document.querySelectorAll('img[data-ic]').forEach(e=>{const u=M[+e.dataset.ic];if(u)e.src=u;});};
   im.src=src;}
 loadIco('atlas/icons.png',ICO);loadIco('atlas/icons_ph.png',ICOP);
-function renderHome(skipList){
+function renderHome(skipList){try{updWallet();}catch(e){}
   const ph=S.mode==='p',all=ALL(),kn=all.filter(known).length;
   $('modeW').setAttribute('aria-pressed',String(!ph));$('modeP').setAttribute('aria-pressed',String(ph));
   $('sumN').textContent=kn;
@@ -2457,6 +2530,9 @@ function start(title,cards,mixed,hue){
   SFX.pop();
   show('sess');busy=false;
   ses.game=true;$('sess').classList.add('game-on');RUN.reset(ses.total,ses.hue);
+  ses.shopAt=ses.total>=8?Math.ceil(ses.total/2):0;ses.shopSeen=false;ses.coins=0;
+  if(ses.shopAt)$('gbar').insertAdjacentHTML('beforeend','<span class="shopmark" id="shopMark" style="left:'+(ses.shopAt/ses.total*100).toFixed(2)+'%" title="Лавка"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9l1.6-5h14.8L21 9\"/><path d=\"M3 9c0 1.4 1.1 2.4 2.5 2.4S8 10.4 8 9c0 1.4 1.1 2.4 2.5 2.4h3C14.9 11.4 16 10.4 16 9c0 1.4 1.1 2.4 2.5 2.4S21 10.4 21 9\"/><path d=\"M5 11.4V20h14v-8.6\"/><path d=\"M10 20v-5h4v5\"/></svg></span>');
+  updWallet();
   wrap.style.transition='none';wrap.style.transform='';wrap.style.opacity='';setFade('1',true);
   nextCard();
 }
@@ -2585,7 +2661,7 @@ window.addEventListener('resize',()=>{if(cur&&!$('sess').hidden){fitText($('fRu'
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(cur&&!$('sess').hidden){fitText($('fRu'));fitText($('bPl'));}});
 
 function paintFront(){
-  const f=$('fFoot'),hb=$('hintBtn');hb.disabled=hintLv>=2;hb.dataset.n=String(Math.max(0,2-hintLv));hb.classList.toggle('on',hintLv>0);
+  const f=$('fFoot'),hb=$('hintBtn');hb.disabled=hintLv>=2;hb.dataset.n=String(S.hints);hb.classList.toggle('on',hintLv>0);
   if(hintLv>0)f.innerHTML='<div class="hint" lang="pl" aria-label="Подсказка">'+hintHTML(cur.c.alts[0],hintLv)+'</div>';
   else f.innerHTML='';
 }
@@ -2598,7 +2674,7 @@ function paintCtrl(){
   L.className='l';M.className='m';R.className='r';L.disabled=M.disabled=R.disabled=false;
   if(state==='front'){
     L.textContent='Не знаю';
-    M.textContent=hintLv===0?'Подсказка':'Ещё буквы';M.disabled=hintLv>=2;
+    M.textContent=(hintLv===0?'Подсказка':'Ещё буквы')+' · '+S.hints;M.disabled=hintLv>=2;
     R.textContent='Показать';
   }else if(state==='back'){
     L.textContent='Не знал';L.classList.add('hide');L.disabled=true;M.innerHTML=SPK+'Слушать';R.textContent='Знал';R.classList.add('ok','hide');R.disabled=true;
@@ -2639,6 +2715,7 @@ function answer(ok){
   }else if(hintLv>0&&!cur.again){
     cur.again=true;ses.q.push(cur);
   }else if(!cur.review)ses.done++;
+  if(ok&&state!=='miss'&&!cur.coined){cur.coined=true;addCoins(hintLv===0&&!cur.missed?2:1);}
   if(state==='miss')SFX.swish();else if(ok){SFX.good();buzz(8);heatUp(hintLv===0);}else{SFX.bad();buzz(12);heatDown();}
   if(ses.game&&state!=='miss'){if(!ok)RUN.fall();else if(hintLv>0)RUN.stay();else RUN.step();}
   fly(ok?1:-1);
@@ -2650,6 +2727,7 @@ function fly(dir){
   const go=()=>{
     /* reached the finish flag: let the ball celebrate, then show the results */
     if(ses&&ses.game&&RUN.won){RUN.after(()=>{busy=false;if(ses&&!$('sess').hidden)finish();});return;}
+    if(ses&&ses.game&&ses.shopAt&&!ses.shopSeen&&RUN.pos>=ses.shopAt){ses.shopSeen=true;openShop(go);return;}
     nextCard();
     if(!ses||$('sess').hidden){busy=false;setFade('1',true);return;}
     wrap.style.transition='none';wrap.style.transform=RM?'':'translateY(18px) rotate(-1.2deg)';setFade('0',true);void wrap.offsetWidth;
@@ -2664,8 +2742,11 @@ function fly(dir){
 }
 function onLeft(){if(busy)return;if(state==='front')flip(true);else if(state==='back')answer(false);}
 function onMid(){if(busy)return;
-  if(state==='front'){if(hintLv<2){hintLv++;SFX.hint();paintFront();paintCtrl();}}
+  if(state==='front')useHint();
   else play(cur.c.alts[0]);}
+function useHint(){if(state!=='front'||hintLv>=2)return;
+  if(S.hints<=0){toast('Подсказки кончились. Их можно купить в лавке на полпути');restartAnim($('hintBtn'),'shake');SFX.bad();return;}
+  S.hints--;save();hintLv++;SFX.hint();paintFront();paintCtrl();updWallet();}
 function onRight(){if(busy)return;if(state==='front')flip(false);else if(state==='back')answer(true);else answer(false);}
 $('bL').onclick=onLeft;$('bM').onclick=onMid;$('bR').onclick=onRight;
 $('exitBtn').onclick=()=>{stopAudio();RUN.clear();busy=false;stopEx();SFX.tap();ses=null;renderHome();show('home');};
@@ -2889,7 +2970,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130102441';
+const APP_VER='20261130104703';
 (function(){
   let lastCheck=0;
   async function check(){
@@ -2903,6 +2984,29 @@ const APP_VER='20261130102441';
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
   addEventListener('pageshow',e=>{if(e.persisted)check();});
 })();
+
+/* ---------- coins, the hint stock and the roadside shop ---------- */
+document.body.appendChild($('shop'));
+function updWallet(){document.querySelectorAll('.cN').forEach(e=>e.textContent=S.coins);document.querySelectorAll('.hN').forEach(e=>e.textContent=S.hints);
+  const hb=$('hintBtn');if(hb)hb.dataset.n=String(S.hints);document.querySelectorAll('.buy').forEach(b=>b.classList.toggle('poor',S.coins<+b.dataset.p));}
+function addCoins(n){S.coins+=n;if(ses)ses.coins=(ses.coins||0)+n;save();
+  const w=$('sWallet');if(w&&!$('sess').hidden){const r=w.getBoundingClientRect(),f=document.createElement('div');f.className='coinfx';f.textContent='+'+n;
+    f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.bottom+4)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1100);
+    restartAnim(w,'pop');}
+  setTimeout(()=>{updWallet();SFX.coin();},RM?0:180);}
+let toastT=null;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600);}
+let shopDone=null;
+function openShop(cb){shopDone=cb;updWallet();const sh=$('shop');sh.hidden=false;void sh.offsetWidth;sh.classList.add('on');SFX.flag();
+  const m=$('shopMark');if(m)m.classList.add('here');}
+function closeShop(){const sh=$('shop');if(sh.hidden)return;sh.classList.remove('on');setTimeout(()=>{sh.hidden=true;},RM?0:260);
+  const m=$('shopMark');if(m){m.classList.remove('here');m.classList.add('done');}
+  const cb=shopDone;shopDone=null;if(cb)setTimeout(cb,RM?0:200);}
+document.querySelectorAll('.buy').forEach(b=>b.onclick=()=>{const p=+b.dataset.p,n=+b.dataset.n;
+  if(S.coins<p){restartAnim(b,'shake');SFX.bad();toast('Не хватает монеток: нужно '+p);return;}
+  S.coins-=p;S.hints+=n;save();updWallet();SFX.buy();restartAnim(b,'pop');});
+$('shopGo').onclick=()=>{SFX.tap();closeShop();};
+updWallet();
 renderHome();show('home');
 setTimeout(()=>{Object.values(EXPICS).forEach(a=>loadPic(a[0]));Object.values(TOPIC_PIC).forEach(loadPic);},800);
 </script>
