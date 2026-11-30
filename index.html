@@ -908,6 +908,13 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 .shead .rgt{flex-wrap:wrap;justify-content:flex-end;row-gap:2px}
 .shead .rgt .brk{flex-basis:100%;height:0}
 .wallet.top{margin:-7px 4px 0 0;padding:2px 9px 2px 3px;font-size:13px}
+
+/* the shop is its own stop on the road: the dashes end before it and start again after it */
+.shopmark{position:relative!important;top:auto!important;left:auto!important;margin:0 5px!important;flex:none}
+/* coins under the road, on the right */
+.wrow{display:none;justify-content:flex-end;margin:8px 16px 0}
+#sess.game-on .wrow{display:flex}
+.wrow .wallet.top{margin:0}
 </style>
 </head>
 <body>
@@ -957,11 +964,11 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
     <button class="icon" id="fxBtn" aria-pressed="false" aria-label="Эффекты за серию"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M11 3l1.9 5.6L18.5 10.5l-5.6 1.9L11 18l-1.9-5.6L3.5 10.5l5.6-1.9z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></button>
     <button class="icon mus" id="musicBtn" aria-pressed="true" aria-label="Фоновая музыка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="x" d="M3 3l18 18"/></svg></button>
     <button class="icon" id="voiceBtn" aria-pressed="true" aria-label="Озвучивать ответ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-    <span class="brk"></span><em class="wallet top" id="sWallet" aria-label="Монетки"><i class="coin"></i><span class="cN">0</span></em>
     </div>
   </header>
   <div class="bar sbar"><i id="sBar"></i></div>
   <div class="gbar" id="gbar" aria-hidden="true"></div>
+  <div class="wrow"><em class="wallet top" id="sWallet" aria-label="Монетки"><i class="coin"></i><span class="cN">0</span></em></div>
   <div class="shop" id="shop" hidden><div class="shop-in" role="dialog" aria-modal="true" aria-labelledby="shopH">
     <img class="keeper" src="pics/0/36.webp" alt="">
     <h3 id="shopH">Лавка у дороги</h3>
@@ -2478,18 +2485,23 @@ const RUN=(()=>{
     if(t){const l=document.createElement('div');l.className='zl';l.style.setProperty('--h',t.h);l.innerHTML='<i></i><i></i><i></i><i></i><i></i>';
       if(instant)l.style.transition='none';zbg.appendChild(l);void l.offsetWidth;l.classList.add('on');}
     old.forEach(o=>{if(instant){o.remove();return;}o.classList.remove('on');setTimeout(()=>o.remove(),2600);});}
-  function reset(n,hue){gen++;clearTimeout(loseT);base=hue|0;L=n;pos=cp=0;falls=0;won=false;cps=cpsFor(n);zone=0;
-    const b=[0,...cps];gbar.innerHTML=cps.map((e,i)=>`<span class="sg" style="flex:${e-b[i]} 1 0"><i></i></span>`).join('');
-    segs=[...gbar.children].map((el,i)=>({el,fill:el.firstChild,a:b[i],b:b[i+1]}));
+  const SHOP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.6-5h14.8L21 9"/><path d="M3 9c0 1.4 1.1 2.4 2.5 2.4S8 10.4 8 9c0 1.4 1.1 2.4 2.5 2.4h3C14.9 11.4 16 10.4 16 9c0 1.4 1.1 2.4 2.5 2.4S21 10.4 21 9"/><path d="M5 11.4V20h14v-8.6"/><path d="M10 20v-5h4v5"/></svg>';
+  function reset(n,hue,shopAt){gen++;clearTimeout(loseT);base=hue|0;L=n;pos=cp=0;falls=0;won=false;cps=cpsFor(n);zone=0;
+    const b=[0,...cps],parts=[];
+    cps.forEach((e,i)=>{const a=b[i];
+      if(shopAt&&shopAt>a&&shopAt<e){parts.push({a,b:shopAt,z:i},{shop:1},{a:shopAt,b:e,z:i});}
+      else{parts.push({a,b:e,z:i});if(shopAt&&shopAt===e&&e<n)parts.push({shop:1});}});
+    gbar.innerHTML=parts.map(p=>p.shop?'<span class="shopmark" id="shopMark" title="Лавка">'+SHOP_SVG+'</span>':`<span class="sg" style="flex:${p.b-p.a} 1 0"><i></i></span>`).join('');
+    const els=[...gbar.children];segs=[];parts.forEach((p,k)=>{if(!p.shop)segs.push({el:els[k],fill:els[k].firstChild,a:p.a,b:p.b,z:p.z});});
     paint();bg(0,true);}
-  function enterZone(i){const g=segs[i-1];if(g)restartAnim(g.el,'pop');zone=i;bg(zone);const t=ZONES[(base+i)%ZONES.length];sideConfetti(t?t.h:228);}
+  function enterZone(i){segs.filter(g=>g.z===i-1).forEach(g=>restartAnim(g.el,'pop'));zone=i;bg(zone);const t=ZONES[(base+i)%ZONES.length];sideConfetti(t?t.h:228);}
   return{
     reset,
     stop(){gen++;clearTimeout(loseT);},
     clear(){gen++;clearTimeout(loseT);base=0;bg(0);},
     step(){if(won||!L)return;pos++;paint();
       if(cps.includes(pos)){cp=pos;
-        if(pos>=L){won=true;SFX.win();buzz(30);const g=segs[segs.length-1];if(g)restartAnim(g.el,'pop');}
+        if(pos>=L){won=true;SFX.win();buzz(30);const lz=segs[segs.length-1].z;segs.filter(g=>g.z===lz).forEach(g=>restartAnim(g.el,'pop'));}
         else{SFX.flag();buzz(15);enterZone(cps.indexOf(pos)+1);}}},
     stay(){},
     /* a miss: what was gained in this zone flashes amber and slides back to the zone's start */
@@ -2542,10 +2554,9 @@ function start(title,cards,mixed,hue){
   $('voiceBtn').setAttribute('aria-pressed',String(!!S.voice));
   SFX.pop();
   show('sess');busy=false;
-  ses.game=true;$('sess').classList.add('game-on');RUN.reset(ses.total,ses.hue);
-  ses.shopAt=ses.total>=8?Math.ceil(ses.total/2):0;ses.shopSeen=false;ses.coins=0;
-  if(ses.shopAt)$('gbar').insertAdjacentHTML('beforeend','<span class="shopmark" id="shopMark" style="left:'+(ses.shopAt/ses.total*100).toFixed(2)+'%" title="Лавка"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9l1.6-5h14.8L21 9\"/><path d=\"M3 9c0 1.4 1.1 2.4 2.5 2.4S8 10.4 8 9c0 1.4 1.1 2.4 2.5 2.4h3C14.9 11.4 16 10.4 16 9c0 1.4 1.1 2.4 2.5 2.4S21 10.4 21 9\"/><path d=\"M5 11.4V20h14v-8.6\"/><path d=\"M10 20v-5h4v5\"/></svg></span>');
-  updWallet();
+  ses.shopAt=cards.length>=8?Math.ceil(cards.length/2):0;ses.shopSeen=false;ses.coins=0;
+  ses.game=true;$('sess').classList.add('game-on');RUN.reset(ses.total,ses.hue,ses.shopAt);
+    updWallet();
   wrap.style.transition='none';wrap.style.transform='';wrap.style.opacity='';setFade('1',true);
   nextCard();
 }
@@ -2983,7 +2994,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130142035';
+const APP_VER='20261130142257';
 (function(){
   let lastCheck=0;
   async function check(){
