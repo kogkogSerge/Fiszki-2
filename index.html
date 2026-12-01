@@ -139,11 +139,11 @@ h1,h2{font-family:var(--display);text-wrap:balance;margin:0;font-weight:600}
 /* word list of a topic */
 .list-in{padding:4px 16px 20px}
 .wl{list-style:none;margin:0;padding:0;border:1px solid var(--glassLine);border-radius:16px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--glassHi),var(--shadow);overflow:hidden}
-.wl li{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) 7px;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);font-size:15px;line-height:1.3;cursor:pointer;transition:background-color .25s ease}
+.wl li{display:grid;grid-template-columns:46px minmax(0,1fr) minmax(0,1fr) 7px;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);font-size:15px;line-height:1.3;cursor:pointer;transition:background-color .25s ease}
 .wl li:first-child{border-top:0}
 .wl li.tap{background:var(--chip);transition:none}
-.wl img{width:40px;height:40px;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;image-rendering:pixelated}
-.wl img.hd{width:44px;height:44px;margin:-2px;image-rendering:auto;object-fit:contain}
+.wl img{width:46px;height:46px;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;image-rendering:pixelated}
+.wl img.hd{width:51px;height:51px;margin:-2.5px;image-rendering:auto;object-fit:contain}
 .wl .p{font-weight:600;font-family:var(--display);overflow-wrap:anywhere}
 .wl .q{color:var(--muted);overflow-wrap:anywhere}
 .wl .st{width:7px;height:7px;border-radius:50%}
@@ -3123,7 +3123,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130145767';
+const APP_VER='20261130145768';
 (function(){
   let lastCheck=0;
   async function check(){
