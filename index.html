@@ -935,7 +935,8 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 .sndmenu .sw[aria-checked="true"] i::after{transform:translateX(18px)}
 /* coins live in the top row now, next to the sound button */
 .shead .rgt{align-items:center}
-.shead .rgt .wallet{display:none;margin:0 4px 0 0!important;padding:3px 9px 3px 3px!important;font-size:14px}
+.shead .rgt .wallet{display:none;box-sizing:border-box;height:40px;min-width:40px;margin:2px 2px 2px 0!important;padding:0 13px 0 7px!important;gap:6px;font-size:17px;justify-content:center;background:var(--sheet)}
+.shead .rgt .wallet .coin{width:22px;height:22px}
 #sess.game-on .shead .rgt .wallet{display:inline-flex}
 </style>
 </head>
@@ -3121,7 +3122,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130145756';
+const APP_VER='20261130145757';
 (function(){
   let lastCheck=0;
   async function check(){
