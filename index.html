@@ -2259,7 +2259,7 @@ const SFX=(()=>{
   /* storybook sounds: cardboard clicks, paper turns, a music box. A small room reverb makes them feel physical. */
   let master=null,room=null,nb=null;
   function out(){if(!S.sfx)return null;const c=getCtx();if(!c)return null;if(c.state==='suspended')c.resume().catch(()=>{});
-    if(!master){master=c.createGain();master.gain.value=.5;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;master.connect(lp);lp.connect(c.destination);
+    if(!master){master=c.createGain();master.gain.value=.38;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;master.connect(lp);lp.connect(c.destination);
       try{const L=Math.floor(c.sampleRate*.5),ir=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3);}
         const cv=c.createConvolver();cv.buffer=ir;room=c.createGain();room.gain.value=.16;room.connect(cv);cv.connect(lp);}catch(e){room=null;}}
     return c;}
@@ -2345,14 +2345,15 @@ const MUSIC=(()=>{
         else if(!end&&s===4&&Math.random()<.25){mel=Math.max(0,Math.min(SC.length-1,mel+[-1,-1,1,1,2,-2][Math.floor(Math.random()*6)]));tine(c,t,SC[mel]-12,.035);}
       }
       step++;next+=SP;}}
-  function level(){return S.music&&!document.hidden?.3:0;}
+  /* music sits closer to the effects so turning the phone down lowers both evenly */
+  function level(){return S.music&&!document.hidden?.62:0;}
   function fade(v,sec){const c=ctx();if(!c)return;const g=out.gain;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(g.value,c.currentTime);g.linearRampToValueAtTime(v,c.currentTime+sec);}
   function start(){if(!S.music)return;const c=ctx();if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});crackle(c);
     if(!on){on=true;step=0;next=c.currentTime+.15;timer=setInterval(tick,90);tick();}
     fade(level(),3);}
   function stop(){const c=ctx();if(!c||!on)return;fade(0,.8);clearInterval(timer);timer=null;on=false;}
   function duck(sec){const c=ctx();if(!c||!on||!S.music)return;const g=out.gain,t=c.currentTime;
-    g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.1,t+.15);g.setValueAtTime(.1,t+sec);g.linearRampToValueAtTime(level(),t+sec+1.2);}
+    g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.2,t+.15);g.setValueAtTime(.2,t+sec);g.linearRampToValueAtTime(level(),t+sec+1.2);}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(S.music)start();});
   document.addEventListener('pointerdown',()=>{if(S.music&&!on)start();},{capture:true,passive:true});
   return{start,stop,duck};
@@ -3004,7 +3005,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130145752';
+const APP_VER='20261130145753';
 (function(){
   let lastCheck=0;
   async function check(){
