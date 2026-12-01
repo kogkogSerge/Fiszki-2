@@ -937,7 +937,7 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 .shead .rgt{align-items:center}
 .shead .rgt .wallet{display:none;box-sizing:border-box;height:40px;min-width:40px;margin:2px 2px 2px 0!important;padding:0 13px 0 7px!important;gap:6px;font-size:17px;justify-content:center;background:var(--sheet)}
 .shead .rgt .wallet .coin{width:22px;height:22px}
-#sess.game-on .shead .rgt .wallet{display:inline-flex}
+#sess.game-on .shead .rgt .wallet{display:none}
 </style>
 </head>
 <body>
@@ -2233,6 +2233,7 @@ const EVERY=T.flatMap(t=>t.list.concat(t.phr));
 
 /* ================= SAVE (только в этом браузере) ================= */
 const KEY='fiszki-b1-v1';
+const SHOP=false; // coins + roadside shop + limited hints: off for now
 let S={w:{},mode:'w',voice:true,sfx:true,music:true,birds:true,fx:false,game:true};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object'){S=Object.assign(S,o);S.w=S.w||{};}}catch(e){}
 if(S.sfx===undefined)S.sfx=true;if(S.birds===undefined)S.birds=true;S.fx=false;if(!S.wal||typeof S.wal!=='object')S.wal={};delete WAL().coins;delete WAL().hints;if(S.music===undefined)S.music=true;
@@ -2682,7 +2683,7 @@ function start(title,cards,mixed,hue){
   SFX.pop();
   show('sess');busy=false;
   {const ids=[...new Set(cards.map(c=>T[c.ti].id))];ses.wkey=ids.length===1&&!mixed?'t'+ids[0]:'mix';}
-  ses.shopAt=cards.length>=8?Math.ceil(cards.length/2):0;ses.shopSeen=false;ses.coins=0;
+  ses.shopAt=SHOP&&cards.length>=8?Math.ceil(cards.length/2):0;ses.shopSeen=false;ses.coins=0;
   ses.game=true;$('sess').classList.add('game-on');RUN.reset(ses.total,ses.hue,ses.shopAt);
     updWallet();
   wrap.style.transition='none';wrap.style.transform='';wrap.style.opacity='';setFade('1',true);
@@ -2813,7 +2814,7 @@ window.addEventListener('resize',()=>{if(cur&&!$('sess').hidden){fitText($('fRu'
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(cur&&!$('sess').hidden){fitText($('fRu'));fitText($('bPl'));}});
 
 function paintFront(){
-  const f=$('fFoot'),hb=$('hintBtn');hb.disabled=hintLv>=2;hb.dataset.n=String(WAL().hints);hb.classList.toggle('on',hintLv>0);
+  const f=$('fFoot'),hb=$('hintBtn');hb.disabled=hintLv>=2;hb.dataset.n=String(SHOP?WAL().hints:Math.max(0,2-hintLv));hb.classList.toggle('on',hintLv>0);
   if(hintLv>0)f.innerHTML='<div class="hint" lang="pl" aria-label="Подсказка">'+hintHTML(cur.c.alts[0],hintLv)+'</div>';
   else f.innerHTML='';
 }
@@ -2826,7 +2827,7 @@ function paintCtrl(){
   L.className='l';M.className='m';R.className='r';L.disabled=M.disabled=R.disabled=false;
   if(state==='front'){
     L.textContent='Не знаю';
-    M.textContent=(hintLv===0?'Подсказка':'Ещё буквы')+' · '+WAL().hints;M.disabled=hintLv>=2;
+    M.textContent=(hintLv===0?'Подсказка':'Ещё буквы')+(SHOP?' · '+WAL().hints:'');M.disabled=hintLv>=2;
     R.textContent='Показать';
   }else if(state==='back'){
     L.textContent='Не знал';L.classList.add('hide');L.disabled=true;M.innerHTML=SPK+'Слушать';R.textContent='Знал';R.classList.add('ok','hide');R.disabled=true;
@@ -2897,8 +2898,8 @@ function onMid(){if(busy)return;
   if(state==='front')useHint();
   else play(cur.c.alts[0]);}
 function useHint(){if(state!=='front'||hintLv>=2)return;
-  if(WAL().hints<=0){toast('Подсказки кончились. Их можно купить в лавке на полпути');restartAnim($('hintBtn'),'shake');SFX.bad();return;}
-  WAL().hints--;save();hintLv++;SFX.hint();paintFront();paintCtrl();updWallet();}
+  if(SHOP&&WAL().hints<=0){toast('Подсказки кончились. Их можно купить в лавке на полпути');restartAnim($('hintBtn'),'shake');SFX.bad();return;}
+  if(SHOP){WAL().hints--;save();}hintLv++;SFX.hint();paintFront();paintCtrl();updWallet();}
 function onRight(){if(busy)return;if(state==='front')flip(false);else if(state==='back')answer(true);else answer(false);}
 $('bL').onclick=onLeft;$('bM').onclick=onMid;$('bR').onclick=onRight;
 $('exitBtn').onclick=()=>{stopAudio();RUN.clear();busy=false;stopEx();SFX.tap();ses=null;renderHome();show('home');};
@@ -3122,7 +3123,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130145766';
+const APP_VER='20261130145767';
 (function(){
   let lastCheck=0;
   async function check(){
@@ -3137,12 +3138,13 @@ const APP_VER='20261130145766';
   addEventListener('pageshow',e=>{if(e.persisted)check();});
 })();
 
-/* ---------- coins, the hint stock and the roadside shop (each topic keeps its own purse) ---------- */
+/* ---------- coins, the hint stock and the roadside shop (each topic keeps its own purse) ----------
+   switched off for now: hints are free again (two steps per card), no coins, no shop on the road */
 function WAL(){let k='_';try{k=(ses&&ses.wkey)||'_';}catch(e){}return S.wal[k]||(S.wal[k]={coins:0,hints:5});}
 document.body.appendChild($('shop'));
 function updWallet(){document.querySelectorAll('.cN').forEach(e=>e.textContent=WAL().coins);document.querySelectorAll('.hN').forEach(e=>e.textContent=WAL().hints);
-  const hb=$('hintBtn');if(hb)hb.dataset.n=String(WAL().hints);document.querySelectorAll('.buy').forEach(b=>b.classList.toggle('poor',WAL().coins<+b.dataset.p));}
-function addCoins(n){WAL().coins+=n;if(ses)ses.coins=(ses.coins||0)+n;save();
+  const hb=$('hintBtn');if(hb&&SHOP)hb.dataset.n=String(WAL().hints);document.querySelectorAll('.buy').forEach(b=>b.classList.toggle('poor',WAL().coins<+b.dataset.p));}
+function addCoins(n){if(!SHOP)return;WAL().coins+=n;if(ses)ses.coins=(ses.coins||0)+n;save();
   const w=$('sWallet');if(w&&!$('sess').hidden){const r=w.getBoundingClientRect(),f=document.createElement('div');f.className='coinfx';f.textContent='+'+n;
     f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.bottom+4)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1100);
     restartAnim(w,'pop');}
