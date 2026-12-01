@@ -2749,7 +2749,7 @@ function answer(ok){
   }else if(hintLv>0&&!cur.again){
     cur.again=true;ses.q.push(cur);
   }else if(!cur.review)ses.done++;
-  if(ok&&state!=='miss'&&!cur.coined){cur.coined=true;addCoins(1);}
+  if(ok&&state!=='miss'&&!hintLv&&!cur.hinted&&!cur.coined){cur.coined=true;addCoins(1);}
   if(state==='miss')SFX.swish();else if(ok){SFX.good();buzz(8);heatUp(hintLv===0);}else{SFX.bad();buzz(12);heatDown();}
   if(ses.game&&state!=='miss'){if(!ok)RUN.fall();else if(hintLv>0)RUN.stay();else RUN.step();}
   fly(ok?1:-1);
@@ -3004,7 +3004,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130145751';
+const APP_VER='20261130145752';
 (function(){
   let lastCheck=0;
   async function check(){
