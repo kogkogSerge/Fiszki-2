@@ -938,6 +938,8 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 .shead .rgt .wallet{display:none;box-sizing:border-box;height:40px;min-width:40px;margin:2px 2px 2px 0!important;padding:0 13px 0 7px!important;gap:6px;font-size:17px;justify-content:center;background:var(--sheet)}
 .shead .rgt .wallet .coin{width:22px;height:22px}
 #sess.game-on .shead .rgt .wallet{display:none}
+.whead img.wcat.pic{width:min(230px,58vw);aspect-ratio:1;object-fit:contain;image-rendering:auto}
+.hard img.art.xs.hd{width:44px;height:44px;margin:-2px;image-rendering:auto;object-fit:contain}
 </style>
 </head>
 <body>
@@ -2983,9 +2985,13 @@ function finish(){stopEx();RUN.stop();
   const title=ses.title,cards=ses.cards,mixed=ses.mixed,hue=ses.hue,falls=RUN.falls,zh=RUN.hue;
   const D=ms=>`style="--d:${ms}ms"`;let d=520;
   $('done').style.setProperty('--h',zh);
+  /* the big cat on top: the topic's own cover cat, or for a mix a random cat from the words just done */
+  const xp=c=>typeof EXPICS!=='undefined'&&EXPICS[c.key]&&EXPICS[c.key][0];
+  let winPic=null;try{const ids=[...new Set(it.map(x=>T[x.c.ti].id))];if(ids.length===1&&typeof TOPIC_PIC!=='undefined'&&TOPIC_PIC[ids[0]])winPic=TOPIC_PIC[ids[0]];
+    if(!winPic){const ok=it.map(x=>xp(x.c)).filter(Boolean);if(ok.length)winPic=ok[Math.floor(Math.random()*ok.length)];}}catch(e){}
   $('doneIn').innerHTML=`
     <div class="whead">
-      <img class="wcat" alt="" src="atlas/win.png">
+      <img class="wcat${winPic?' pic':''}" alt="" src="${winPic||'atlas/win.png'}">
       <div class="wplate"><h2>${clean===it.length?'Всё с первого раза!':'Финиш!'}</h2>
       <p class="sub up" ${D(380)}>${esc(title)} · ${it.length} ${plural(it.length,['карточка','карточки','карточек'])}</p></div>
     </div>
@@ -2994,7 +3000,7 @@ function finish(){stopEx();RUN.stop();
       <div class="stat again bub" ${D(d+=130)}><b data-v="${hard.length}" data-d="${d}">0</b><span>было трудно</span></div>
       <div class="stat bub" ${D(d+=130)}><b data-v="${falls}" data-d="${d}">0</b><span>${plural(falls,['откат','отката','откатов'])}</span></div>
     </div>
-    ${hard.length?`<ul class="hard bub" ${D(d+=160)}>${hard.map((x,k)=>`<li class="up" ${D(d+120+Math.min(k,12)*45)}><img class="art xs" alt="" src="${ART.url(artFor(x.c),40)}"><span class="p" lang="pl">${esc(x.c.alts.join(' / '))}</span><span class="q">${esc(x.c.ru)}</span></li>`).join('')}</ul>`:''}
+    ${hard.length?`<ul class="hard bub" ${D(d+=160)}>${hard.map((x,k)=>`<li class="up" ${D(d+120+Math.min(k,12)*45)}><img class="art xs${xp(x.c)?' hd':''}" alt="" src="${xp(x.c)||ART.url(artFor(x.c),40)}"><span class="p" lang="pl">${esc(x.c.alts.join(' / '))}</span><span class="q">${esc(x.c.ru)}</span></li>`).join('')}</ul>`:''}
     <div class="dact">
       ${hard.length?`<button class="btn primary bub" ${D(d+=180)} id="dHard">Прогнать трудные ещё раз</button>`:''}
       <button class="btn${hard.length?'':' primary'} bub" ${D(d+=110)} id="dAgain">Ещё раз всю колоду</button>
@@ -3123,7 +3129,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130145769';
+const APP_VER='20261130145770';
 (function(){
   let lastCheck=0;
   async function check(){
