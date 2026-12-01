@@ -2266,7 +2266,7 @@ async function play(text){
       if(c.state==='suspended')await c.resume();
       let b=BUF[k];
       if(!b){b=await new Promise((res,rej)=>c.decodeAudioData(b64(AUD[k]),res,rej));BUF[k]=b;}
-      stopAudio();const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start();curSrc=s;return;
+      stopAudio();const s=c.createBufferSource();s.buffer=b;const vg=c.createGain();vg.gain.value=.55;s.connect(vg);vg.connect(c.destination);s.start();curSrc=s;return; // voice brought down closer to music and taps
     }catch(e){}
   }
   tts(text);
@@ -2274,7 +2274,7 @@ async function play(text){
 function plVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith('pl'));
   const sc=v=>(/natural|neural|online|premium|enhanced|google/i.test(v.name)?10:0)+(/zosia|zofia|ewa|marek|paulina|agnieszka/i.test(v.name)?3:0);
   return vs.sort((a,b)=>sc(b)-sc(a))[0];}catch(e){return null;}}
-function tts(t){try{if(!('speechSynthesis' in window))return;stopAudio();const u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';const v=plVoice();if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u);}catch(e){}}
+function tts(t){try{if(!('speechSynthesis' in window))return;stopAudio();const u=new SpeechSynthesisUtterance(t);u.lang='pl-PL';u.volume=.6;const v=plVoice();if(v)u.voice=v;u.rate=.9;speechSynthesis.speak(u);}catch(e){}}
 try{speechSynthesis.getVoices();}catch(e){}
 
 /* ================= UI SOUNDS: тихие синтезированные звуки ================= */
@@ -2444,14 +2444,14 @@ const BIRDS=(()=>{
   };
   function makeFlock(){const kinds=[['chirp',3600,5200],['trill',3800,5600],['warble',2800,4200],['chirp',4500,6200],['warble',3400,4800]]; // only the small chirpers: the low 'coo' and long whistles were too insistent
     const pick=kinds.sort(()=>Math.random()-.5).slice(0,4);
-    flock=pick.map(([k,a,b],i)=>({k,f:R(a,b),pan:R(-.85,.85),far:Math.random()<.45,v:k==='coo'?.05:R(.035,.06),wait:k==='coo'?[14,40]:[3,13]}));}
+    flock=pick.map(([k,a,b],i)=>({k,f:R(a,b),pan:R(-.85,.85),far:Math.random()<.45,v:{chirp:.05,trill:.03,warble:.036}[k]||.04,wait:[7,26]}));}
   function sing(b,reply){if(!on)return;const c=ctx();if(!c)return;const t=c.currentTime+.05,d=chain(c,b);
     // sometimes a bird repeats its phrase two or three times, a little differently each time
-    let x=t,rep=Math.random()<.35?Math.round(R(2,3)):1;for(let i=0;i<rep;i++){x+=SONG[b.k](c,d,x,b)+R(.25,.7);}
-    if(!reply&&Math.random()<.3){const o=flock.filter(z=>z!==b);if(o.length){const other=o[Math.floor(Math.random()*o.length)];tm.push(setTimeout(()=>sing(other,true),(x-t)*1000+R(300,1400)));}}
+    let x=t,rep=Math.random()<.2?2:1;for(let i=0;i<rep;i++){x+=SONG[b.k](c,d,x,b)+R(.25,.7);}
+    if(!reply&&Math.random()<.18){const o=flock.filter(z=>z!==b);if(o.length){const other=o[Math.floor(Math.random()*o.length)];tm.push(setTimeout(()=>sing(other,true),(x-t)*1000+R(300,1400)));}}
     }
   function loop(b){if(!on)return;const w=R(b.wait[0],b.wait[1])*1000*(Math.random()<.15?2.2:1);tm.push(setTimeout(()=>{sing(b);loop(b);},w));}
-  function level(){return S.birds&&!document.hidden?.12:0;}
+  function level(){return S.birds&&!document.hidden?.06:0;}
   function fade(v,sec){const c=ctx();if(!c)return;const g=out.gain;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(g.value,c.currentTime);g.linearRampToValueAtTime(v,c.currentTime+sec);}
   function start(){if(!S.birds||on)return;const c=ctx();if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});
     on=true;makeFlock();fade(level(),2.5);flock.forEach((b,i)=>tm.push(setTimeout(()=>{sing(b);loop(b);},R(.6,4)*1000+i*600)));}
@@ -3122,7 +3122,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130145765';
+const APP_VER='20261130145766';
 (function(){
   let lastCheck=0;
   async function check(){
