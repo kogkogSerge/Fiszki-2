@@ -2486,12 +2486,15 @@ const RUN=(()=>{
       if(instant)l.style.transition='none';zbg.appendChild(l);void l.offsetWidth;l.classList.add('on');}
     old.forEach(o=>{if(instant){o.remove();return;}o.classList.remove('on');setTimeout(()=>o.remove(),2600);});}
   const SHOP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.6-5h14.8L21 9"/><path d="M3 9c0 1.4 1.1 2.4 2.5 2.4S8 10.4 8 9c0 1.4 1.1 2.4 2.5 2.4h3C14.9 11.4 16 10.4 16 9c0 1.4 1.1 2.4 2.5 2.4S21 10.4 21 9"/><path d="M5 11.4V20h14v-8.6"/><path d="M10 20v-5h4v5"/></svg>';
-  function reset(n,hue,shopAt){gen++;clearTimeout(loseT);base=hue|0;L=n;pos=cp=0;falls=0;won=false;cps=cpsFor(n);zone=0;
+  /* zones of near-equal length; when there is a shop, it sits exactly on a zone border so no piece next to it comes out short */
+  function cpsShop(n,s){const seg=Math.max(2,n<6?1:Math.round(n/5)),k1=Math.max(1,Math.min(seg-1,Math.round(seg*s/n))),k2=seg-k1,a=[];
+    for(let k=1;k<=k1;k++)a.push(Math.round(s*k/k1));for(let k=1;k<=k2;k++)a.push(s+Math.round((n-s)*k/k2));return[...new Set(a)];}
+  function reset(n,hue,shopAt){gen++;clearTimeout(loseT);base=hue|0;L=n;pos=cp=0;falls=0;won=false;cps=shopAt&&shopAt<n?cpsShop(n,shopAt):cpsFor(n);zone=0;
     const b=[0,...cps],parts=[];
     cps.forEach((e,i)=>{const a=b[i];
       if(shopAt&&shopAt>a&&shopAt<e){parts.push({a,b:shopAt,z:i},{shop:1},{a:shopAt,b:e,z:i});}
       else{parts.push({a,b:e,z:i});if(shopAt&&shopAt===e&&e<n)parts.push({shop:1});}});
-    gbar.innerHTML=parts.map(p=>p.shop?'<span class="shopmark" id="shopMark" title="Лавка">'+SHOP_SVG+'</span>':`<span class="sg" style="flex:${p.b-p.a} 1 0"><i></i></span>`).join('');
+    gbar.innerHTML=parts.map(p=>p.shop?'<span class="shopmark" id="shopMark" title="Лавка">'+SHOP_SVG+'</span>':`<span class="sg" style="flex:1 1 0"><i></i></span>`).join('');
     const els=[...gbar.children];segs=[];parts.forEach((p,k)=>{if(!p.shop)segs.push({el:els[k],fill:els[k].firstChild,a:p.a,b:p.b,z:p.z});});
     paint();bg(0,true);}
   function enterZone(i){segs.filter(g=>g.z===i-1).forEach(g=>restartAnim(g.el,'pop'));zone=i;bg(zone);const t=ZONES[(base+i)%ZONES.length];sideConfetti(t?t.h:228);}
@@ -2740,7 +2743,7 @@ function answer(ok){
   }else if(hintLv>0&&!cur.again){
     cur.again=true;ses.q.push(cur);
   }else if(!cur.review)ses.done++;
-  if(ok&&state!=='miss'&&!cur.coined){cur.coined=true;addCoins(hintLv===0&&!cur.missed?2:1);}
+  if(ok&&state!=='miss'&&!cur.coined){cur.coined=true;addCoins(1);}
   if(state==='miss')SFX.swish();else if(ok){SFX.good();buzz(8);heatUp(hintLv===0);}else{SFX.bad();buzz(12);heatDown();}
   if(ses.game&&state!=='miss'){if(!ok)RUN.fall();else if(hintLv>0)RUN.stay();else RUN.step();}
   fly(ok?1:-1);
@@ -2995,7 +2998,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130145747';
+const APP_VER='20261130145748';
 (function(){
   let lastCheck=0;
   async function check(){
