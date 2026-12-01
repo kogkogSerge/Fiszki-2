@@ -916,6 +916,10 @@ body::before{opacity:1!important;background:radial-gradient(150% 120% at 50% 45%
 .wrow{display:none;justify-content:flex-end;margin:8px 16px 0}
 #sess.game-on .wrow{display:flex}
 .wrow .wallet.top{margin:0}
+/* result title sits on a paper plate so it reads over the busy meadow */
+.wplate{display:inline-block;max-width:calc(100% - 24px);margin:6px auto 0;padding:12px 22px 11px;background:var(--sheet);border:1.5px solid var(--sheetLine);border-radius:18px;box-shadow:0 10px 22px -14px rgba(90,55,30,.55);text-align:center}
+.wplate h2{margin:0;line-height:1.1}
+.wplate .sub{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -2863,8 +2867,8 @@ function finish(){stopEx();RUN.stop();
   $('doneIn').innerHTML=`
     <div class="whead">
       <img class="wcat" alt="" src="atlas/win.png">
-      <h2>${clean===it.length?'Всё с первого раза!':'Финиш!'}</h2>
-      <p class="sub up" ${D(380)}>${esc(title)} · ${it.length} ${plural(it.length,['карточка','карточки','карточек'])}</p>
+      <div class="wplate"><h2>${clean===it.length?'Всё с первого раза!':'Финиш!'}</h2>
+      <p class="sub up" ${D(380)}>${esc(title)} · ${it.length} ${plural(it.length,['карточка','карточки','карточек'])}</p></div>
     </div>
     <div class="stats s3">
       <div class="stat ok bub" ${D(d)}><b data-v="${clean}" data-d="${d}">0</b><span>с первого раза</span></div>
@@ -3000,7 +3004,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130145750';
+const APP_VER='20261130145751';
 (function(){
   let lastCheck=0;
   async function check(){
