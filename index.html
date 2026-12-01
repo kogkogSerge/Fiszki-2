@@ -2388,13 +2388,13 @@ const MUSIC=(()=>{
       f.type='lowpass';f.frequency.value=i<2?600:900;f.Q.value=.3;const v=i===0?.016:i<2?.010:.0042;
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+dur*.42);g.gain.setValueAtTime(v,t+dur*.7);g.gain.linearRampToValueAtTime(0,t+dur+4.5);
       o.connect(f);f.connect(g);g.connect(out);g.connect(wet);o.start(t);o.stop(t+dur+4.7);});});}
-  function box(c,t,m,v){const f=mtof(m);[[1,1,3.4],[3.01,.06,1.2]].forEach(([k,a,dd])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*k;
+  function box(c,t,m,v){const f=mtof(m);[[1,1,3.4],[3.01,.025,.8]].forEach(([k,a,dd])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*k;
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dd);o.connect(g);g.connect(out);g.connect(wet);o.start(t);o.stop(t+dd+.05);});}
   function tick(){const c=ctx();if(!c||!on)return;const now=c.currentTime;
     if(now+.5>=chEnd){const t=Math.max(chEnd,now+.1),dur=R2(9,13);cur=rnd(NEXT[cur]);drift(c,t,DC[cur],dur);chEnd=t+dur;noteAt=Math.max(noteAt,t+R2(1,3));}
-    if(now+.5>=noteAt){const t=Math.max(noteAt,now+.05),ch=DC[cur],pool=ch.slice(2).map(m=>m+12).concat(ch.slice(1).map(m=>m+24));
+    if(now+.5>=noteAt){const t=Math.max(noteAt,now+.05),ch=DC[cur],pool=ch.slice(1).map(m=>m+12).concat(ch.slice(1,3).map(m=>m+24)).filter(m=>m<=79); // keep the falling notes out of the shrill top
       const roll=Math.random()<.3?Math.round(R2(2,3)):1;let x=t;
-      for(let i=0;i<roll;i++){const m=rnd(pool);if(Math.random()<.65)pluck(c,x,m,R2(.035,.06),R2(-.5,.5));else box(c,x,m+12,R2(.012,.02));x+=R2(.35,.8);}
+      for(let i=0;i<roll;i++){const m=rnd(pool);if(Math.random()<.65)pluck(c,x,m,R2(.035,.06),R2(-.5,.5));else box(c,x,m,R2(.01,.016));x+=R2(.35,.8);}
       noteAt=x+R2(1.6,4.2)*(Math.random()<.15?2:1);}
   }
   const R2=(a,b)=>a+Math.random()*(b-a);
@@ -2451,7 +2451,7 @@ const BIRDS=(()=>{
     if(!reply&&Math.random()<.3){const o=flock.filter(z=>z!==b);if(o.length){const other=o[Math.floor(Math.random()*o.length)];tm.push(setTimeout(()=>sing(other,true),(x-t)*1000+R(300,1400)));}}
     }
   function loop(b){if(!on)return;const w=R(b.wait[0],b.wait[1])*1000*(Math.random()<.15?2.2:1);tm.push(setTimeout(()=>{sing(b);loop(b);},w));}
-  function level(){return S.birds&&!document.hidden?.55:0;}
+  function level(){return S.birds&&!document.hidden?.38:0;}
   function fade(v,sec){const c=ctx();if(!c)return;const g=out.gain;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(g.value,c.currentTime);g.linearRampToValueAtTime(v,c.currentTime+sec);}
   function start(){if(!S.birds||on)return;const c=ctx();if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});
     on=true;makeFlock();fade(level(),2.5);flock.forEach((b,i)=>tm.push(setTimeout(()=>{sing(b);loop(b);},R(.6,4)*1000+i*600)));}
@@ -3122,7 +3122,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130145760';
+const APP_VER='20261130145761';
 (function(){
   let lastCheck=0;
   async function check(){
