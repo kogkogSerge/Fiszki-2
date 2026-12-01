@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Fiszki B1</title>
-<link rel="apple-touch-icon" href="icon-cat2-180.png">
-<link rel="icon" href="icon-cat2-180.png">
+<link rel="apple-touch-icon" href="icon-cat3-180.png">
+<link rel="icon" href="icon-cat3-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2352,7 +2352,7 @@ const MUSIC=(()=>{
     for(let i=0;i<L;i++){const a=ring[p],q=(p+1)%N,bb=ring[q];const v=(a+bb)*damp;d[i]=a;ring[p]=v;p=q;}
     return KS[m]=b;}
   function pluck(c,t,m,v,pan){const s=c.createBufferSource();s.buffer=ksBuf(c,m);s.playbackRate.value=1+(Math.random()-.5)*.002;
-    const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.setTargetAtTime(0,t+2.1,.2);const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=1700;
+    const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.setTargetAtTime(0,t+2.1,.2);const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=1200;
     let n=f;if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan||0;f.connect(p);n=p;}
     s.connect(f);n.connect(g);g.connect(out);g.connect(wet);s.start(t);s.stop(t+2.6);}
   function bass(c,t,m,len){const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type='triangle';o.frequency.value=mtof(m);f.type='lowpass';f.frequency.value=320;
@@ -2392,9 +2392,9 @@ const MUSIC=(()=>{
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dd);o.connect(g);g.connect(out);g.connect(wet);o.start(t);o.stop(t+dd+.05);});}
   function tick(){const c=ctx();if(!c||!on)return;const now=c.currentTime;
     if(now+.5>=chEnd){const t=Math.max(chEnd,now+.1),dur=R2(9,13);cur=rnd(NEXT[cur]);drift(c,t,DC[cur],dur);chEnd=t+dur;noteAt=Math.max(noteAt,t+R2(1,3));}
-    if(now+.5>=noteAt){const t=Math.max(noteAt,now+.05),ch=DC[cur],pool=ch.slice(1).map(m=>m+12).concat(ch.slice(1,3).map(m=>m+24)).filter(m=>m<=79); // keep the falling notes out of the shrill top
+    if(now+.5>=noteAt){const t=Math.max(noteAt,now+.05),ch=DC[cur],pool=ch.map(m=>m+12).filter(m=>m<=72); // keep the falling notes out of the shrill top
       const roll=Math.random()<.3?Math.round(R2(2,3)):1;let x=t;
-      for(let i=0;i<roll;i++){const m=rnd(pool);if(Math.random()<.65)pluck(c,x,m,R2(.035,.06),R2(-.5,.5));else box(c,x,m,R2(.01,.016));x+=R2(.35,.8);}
+      for(let i=0;i<roll;i++){const m=rnd(pool);pluck(c,x,m,R2(.03,.05),R2(-.5,.5));x+=R2(.35,.8);}
       noteAt=x+R2(1.6,4.2)*(Math.random()<.15?2:1);}
   }
   const R2=(a,b)=>a+Math.random()*(b-a);
@@ -2451,7 +2451,7 @@ const BIRDS=(()=>{
     if(!reply&&Math.random()<.3){const o=flock.filter(z=>z!==b);if(o.length){const other=o[Math.floor(Math.random()*o.length)];tm.push(setTimeout(()=>sing(other,true),(x-t)*1000+R(300,1400)));}}
     }
   function loop(b){if(!on)return;const w=R(b.wait[0],b.wait[1])*1000*(Math.random()<.15?2.2:1);tm.push(setTimeout(()=>{sing(b);loop(b);},w));}
-  function level(){return S.birds&&!document.hidden?.38:0;}
+  function level(){return S.birds&&!document.hidden?.24:0;}
   function fade(v,sec){const c=ctx();if(!c)return;const g=out.gain;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(g.value,c.currentTime);g.linearRampToValueAtTime(v,c.currentTime+sec);}
   function start(){if(!S.birds||on)return;const c=ctx();if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});
     on=true;makeFlock();fade(level(),2.5);flock.forEach((b,i)=>tm.push(setTimeout(()=>{sing(b);loop(b);},R(.6,4)*1000+i*600)));}
@@ -3122,7 +3122,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130145762';
+const APP_VER='20261130145763';
 (function(){
   let lastCheck=0;
   async function check(){
