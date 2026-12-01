@@ -2442,7 +2442,7 @@ const BIRDS=(()=>{
     // cuckoo-ish two-note call, low and soft
     coo(c,d,t,b){const f=b.f*R(.97,1.03);tone(c,d,t,f*1.02,f,.28,b.v);tone(c,d,t+.4,f*.82,f*.8,.34,b.v*.9);return .8;}
   };
-  function makeFlock(){const kinds=[['chirp',3600,5200],['trill',3800,5600],['whistle',1500,2600],['warble',2800,4200],['chirp',4500,6200],['coo',700,900]];
+  function makeFlock(){const kinds=[['chirp',3600,5200],['trill',3800,5600],['warble',2800,4200],['chirp',4500,6200],['warble',3400,4800]]; // only the small chirpers: the low 'coo' and long whistles were too insistent
     const pick=kinds.sort(()=>Math.random()-.5).slice(0,4);
     flock=pick.map(([k,a,b],i)=>({k,f:R(a,b),pan:R(-.85,.85),far:Math.random()<.45,v:k==='coo'?.05:R(.035,.06),wait:k==='coo'?[14,40]:[3,13]}));}
   function sing(b,reply){if(!on)return;const c=ctx();if(!c)return;const t=c.currentTime+.05,d=chain(c,b);
@@ -3122,7 +3122,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130145757';
+const APP_VER='20261130145758';
 (function(){
   let lastCheck=0;
   async function check(){
