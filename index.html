@@ -2451,7 +2451,7 @@ const BIRDS=(()=>{
     if(!reply&&Math.random()<.3){const o=flock.filter(z=>z!==b);if(o.length){const other=o[Math.floor(Math.random()*o.length)];tm.push(setTimeout(()=>sing(other,true),(x-t)*1000+R(300,1400)));}}
     }
   function loop(b){if(!on)return;const w=R(b.wait[0],b.wait[1])*1000*(Math.random()<.15?2.2:1);tm.push(setTimeout(()=>{sing(b);loop(b);},w));}
-  function level(){return S.birds&&!document.hidden?.75:0;}
+  function level(){return S.birds&&!document.hidden?.55:0;}
   function fade(v,sec){const c=ctx();if(!c)return;const g=out.gain;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(g.value,c.currentTime);g.linearRampToValueAtTime(v,c.currentTime+sec);}
   function start(){if(!S.birds||on)return;const c=ctx();if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});
     on=true;makeFlock();fade(level(),2.5);flock.forEach((b,i)=>tm.push(setTimeout(()=>{sing(b);loop(b);},R(.6,4)*1000+i*600)));}
@@ -3122,7 +3122,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130145758';
+const APP_VER='20261130145759';
 (function(){
   let lastCheck=0;
   async function check(){
