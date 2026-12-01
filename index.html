@@ -2320,9 +2320,8 @@ const SFX=(()=>{
   };
 })();
 
-/* ---------- background music: an endless, never-quite-repeating folk waltz made in the browser.
-   A plucked harp/lute (real string physics), a breathy wooden flute that sings a new little tune
-   every few phrases and then rests, a soft string pad, low bass, and faint old-record crackle ---------- */
+/* ---------- background music: calm, dreamy and nostalgic, made in the browser and never the same twice.
+   Slow drifting chords on a slightly wobbly old tape, sparse far-away harp and music-box notes, faint record crackle ---------- */
 const MUSIC=(()=>{
   let out=null,wet=null,timer=null,on=false,step=0,next=0,crk=null,prog=0,flute=null,fBar=0;
   const BPM=56,SP=60/BPM/2; // an eighth; a bar of 3/4 is six of them
@@ -2336,7 +2335,7 @@ const MUSIC=(()=>{
     if(!out){out=c.createGain();out.gain.value=0;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;
       const comp=c.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=3;out.connect(lp);lp.connect(comp);comp.connect(c.destination);
       // soft hall: a few long delays feeding back into each other
-      wet=c.createGain();wet.gain.value=.34;[.29,.41,.53].forEach((dt,i)=>{const d=c.createDelay(2);d.delayTime.value=dt;const fb=c.createGain();fb.gain.value=.38;
+      wet=c.createGain();wet.gain.value=.55;[.29,.41,.53].forEach((dt,i)=>{const d=c.createDelay(2);d.delayTime.value=dt;const fb=c.createGain();fb.gain.value=.38;
         const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=1800-i*300;wet.connect(d);d.connect(f);f.connect(fb);fb.connect(d);const g=c.createGain();g.gain.value=.33;f.connect(g);g.connect(out);});}
     return c;}
   function crackle(c){if(crk)return;const L=c.sampleRate*5,b=c.createBuffer(1,L,c.sampleRate),d=b.getChannelData(0);
@@ -2352,7 +2351,7 @@ const MUSIC=(()=>{
     for(let i=0;i<L;i++){const a=ring[p],q=(p+1)%N,bb=ring[q];const v=(a+bb)*damp;d[i]=a;ring[p]=v;p=q;}
     return KS[m]=b;}
   function pluck(c,t,m,v,pan){const s=c.createBufferSource();s.buffer=ksBuf(c,m);s.playbackRate.value=1+(Math.random()-.5)*.002;
-    const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.setTargetAtTime(0,t+2.1,.2);const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=2600;
+    const g=c.createGain();g.gain.setValueAtTime(v,t);g.gain.setTargetAtTime(0,t+2.1,.2);const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=1700;
     let n=f;if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan||0;f.connect(p);n=p;}
     s.connect(f);n.connect(g);g.connect(out);g.connect(wet);s.start(t);s.stop(t+2.6);}
   function bass(c,t,m,len){const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type='triangle';o.frequency.value=mtof(m);f.type='lowpass';f.frequency.value=320;
@@ -2377,37 +2376,32 @@ const MUSIC=(()=>{
     ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(v*.16,t+.04);ng.gain.linearRampToValueAtTime(v*.05,t+.2);ng.gain.linearRampToValueAtTime(0,t+dur+.1);
     n.connect(bp);bp.connect(ng);ng.connect(out);
     [o,o2,lfo,n].forEach(x=>{x.start(t);x.stop(t+dur+.3);});}
-  /* a new 8-bar tune: a 4-bar idea, then the idea again with a changed ending that comes home */
-  const RH=[[6],[2,2,2],[4,2],[3,1,2],[2,4],[2,2,1,1],[6],[4,2]];
-  function tune(pr){const idea=[];let deg=4+Math.floor(Math.random()*3);
-    for(let b=0;b<4;b++){const r=rnd(RH),notes=[];r.forEach((len,k)=>{
-        const ch=C[pr[b]],tones=SCALE.map((m,i)=>[m,i]).filter(([m])=>ch.some(n=>(m-n)%12===0));
-        if(k===0&&tones.length){let best=deg,bd=99;tones.forEach(([,i])=>{const d=Math.abs(i-deg)+Math.random()*.8;if(d<bd){bd=d;best=i;}});deg=best;}
-        else deg=Math.max(0,Math.min(SCALE.length-1,deg+rnd([-1,-1,1,1,-2,2,0])));
-        notes.push([len,deg]);});idea.push(notes);}
-    const back=idea.map(b=>b.map(x=>x.slice()));
-    // change bars 7-8 so the phrase lands on D
-    back[2]=back[2].map(([l,d])=>[l,Math.max(0,Math.min(SCALE.length-1,d+rnd([-1,1,0])))]);
-    back[3]=[[4,Math.random()<.5?0:7],[2,Math.random()<.5?0:7]];if(Math.random()<.5)back[3]=[[6,Math.random()<.6?7:0]];
-    return idea.concat(back);}
-  function tick(){const c=ctx();if(!c||!on)return;
-    while(next<c.currentTime+.4){const t=next,s=step%6,bar=Math.floor(step/6),b8=bar%8;
-      if(b8===0&&s===0){prog=Math.floor(Math.random()*PR.length);
-        // the flute plays one phrase, then rests for one or two phrases: room to breathe
-        fBar=(fBar+1)%3;flute=(fBar===1||(fBar===2&&Math.random()<.3))?tune(PR[prog]):null;}
-      const pr=PR[prog],ch=C[pr[b8]];
-      if(s===0){bass(c,t,ch[0]-12,SP*5.5);if(bar%2===0)pad(c,t,ch.map(m=>m+12),SP*12);}
-      // harp: a lazy rolling arpeggio, sometimes a note left out
-      const arp=[ch[0],ch[1]+12,ch[2]+12,ch[0]+24,ch[2]+12,ch[1]+12];
-      if(s===0)pluck(c,t,ch[0],.17,-.2);
-      else if(Math.random()<(s===3?.9:.72))pluck(c,t+Math.random()*.012,arp[s],s===3?.11:.085,(s-3)*.12);
-      if(flute){const notes=flute[b8];let pos=0;notes.forEach(([len,d])=>{if(pos===s)flt(c,t,SCALE[d],SP*len*.96,.05);pos+=len;});}
-      step++;next+=SP;}}
+  /* dreamy ambient: slow warm chords that drift into each other (no beat, no tune to follow),
+     a few far-away harp and music-box notes falling here and there, a low hum underneath */
+  const DC=[[50,57,61,64,66],[47,54,57,61,62],[43,50,54,57,59],[52,55,59,62,66],[45,52,56,59,61],[38,45,50,54,57]]; // Dmaj9 Bm9 Gmaj7 Em9 A6/9 D
+  const NEXT={0:[1,2,3],1:[2,3,4],2:[0,3,4,5],3:[4,2,1],4:[0,5,2],5:[1,2,3]};
+  let cur=0,chEnd=0,noteAt=0,wob=null;
+  function wobble(c){if(wob)return wob;const l=c.createOscillator(),g=c.createGain();l.frequency.value=.17;g.gain.value=5;l.connect(g);l.start();return wob=g;}
+  function drift(c,t,notes,dur){const w=wobble(c);notes.forEach((m,i)=>{[-5,5].forEach(dt=>{const o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();
+      o.type=i<2?'triangle':'sawtooth';o.frequency.value=mtof(m);o.detune.value=dt;w.connect(o.detune);
+      f.type='lowpass';f.frequency.value=i<2?600:900;f.Q.value=.3;const v=i===0?.016:i<2?.010:.0042;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+dur*.42);g.gain.setValueAtTime(v,t+dur*.7);g.gain.linearRampToValueAtTime(0,t+dur+4.5);
+      o.connect(f);f.connect(g);g.connect(out);g.connect(wet);o.start(t);o.stop(t+dur+4.7);});});}
+  function box(c,t,m,v){const f=mtof(m);[[1,1,3.4],[3.01,.06,1.2]].forEach(([k,a,dd])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f*k;
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dd);o.connect(g);g.connect(out);g.connect(wet);o.start(t);o.stop(t+dd+.05);});}
+  function tick(){const c=ctx();if(!c||!on)return;const now=c.currentTime;
+    if(now+.5>=chEnd){const t=Math.max(chEnd,now+.1),dur=R2(9,13);cur=rnd(NEXT[cur]);drift(c,t,DC[cur],dur);chEnd=t+dur;noteAt=Math.max(noteAt,t+R2(1,3));}
+    if(now+.5>=noteAt){const t=Math.max(noteAt,now+.05),ch=DC[cur],pool=ch.slice(2).map(m=>m+12).concat(ch.slice(1).map(m=>m+24));
+      const roll=Math.random()<.3?Math.round(R2(2,3)):1;let x=t;
+      for(let i=0;i<roll;i++){const m=rnd(pool);if(Math.random()<.65)pluck(c,x,m,R2(.035,.06),R2(-.5,.5));else box(c,x,m+12,R2(.012,.02));x+=R2(.35,.8);}
+      noteAt=x+R2(1.6,4.2)*(Math.random()<.15?2:1);}
+  }
+  const R2=(a,b)=>a+Math.random()*(b-a);
   /* music sits close to the effects so turning the phone down lowers both evenly */
   function level(){return S.music&&!document.hidden?.62:0;}
   function fade(v,sec){const c=ctx();if(!c)return;const g=out.gain;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(g.value,c.currentTime);g.linearRampToValueAtTime(v,c.currentTime+sec);}
   function start(){if(!S.music)return;const c=ctx();if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});crackle(c);
-    if(!on){on=true;step=0;fBar=2;next=c.currentTime+.15;timer=setInterval(tick,90);tick();}
+    if(!on){on=true;chEnd=c.currentTime+.2;noteAt=chEnd+1.5;timer=setInterval(tick,200);tick();}
     fade(level(),3);}
   function stop(){const c=ctx();if(!c||!on)return;fade(0,.8);clearInterval(timer);timer=null;on=false;}
   function duck(sec){const c=ctx();if(!c||!on||!S.music)return;const g=out.gain,t=c.currentTime;
@@ -3127,7 +3121,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130145755';
+const APP_VER='20261130145756';
 (function(){
   let lastCheck=0;
   async function check(){
