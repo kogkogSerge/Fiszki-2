@@ -2421,7 +2421,7 @@ function swEnd(e){
   const go=swD>=swLimit(li)||(swV<-.6&&swD>swLimit(li)*.45);
   if(go){const ti=+li.dataset.ti;resetQuiet(ti,li);setTimeout(()=>swSet(li,0),120);}else swSet(li,0);}
 /* reset one row in place: counter, bar and summary update, nothing else is rebuilt */
-function resetQuiet(ti,li){pool(ti).forEach(c=>{delete S.w[c.key];});save();SFX.swish();buzz(10);
+function resetQuiet(ti,li){pool(ti).forEach(c=>{delete S.w[c.key];});dropWal(ti);save();SFX.swish();buzz(10);
   const b=li.querySelector('.ct b');if(b)b.textContent='0';const tb=li.querySelector('.tb');if(tb)tb.style.width='0%';li.querySelector('.topic').classList.remove('full');
   renderHome(true);}
 $('topics').addEventListener('pointerup',swEnd);
@@ -2430,7 +2430,9 @@ document.addEventListener('pointerdown',e=>{if(swOpen&&!e.target.closest('#topic
 $('home').querySelector('.scroll').addEventListener('scroll',()=>{if(swOpen&&!swDrag)closeSwipe();},{passive:true});
 
 /* reset one topic (what the counter shows: words or phrases) */
-function resetTopic(ti){pool(ti).forEach(c=>{delete S.w[c.key];});save();swOpen=null;SFX.swish();buzz(10);renderHome();}
+/* a topic reset starts it over completely: its coins and hints go back to the start too */
+function dropWal(ti){try{delete S.wal['t'+T[ti].id];}catch(e){}}
+function resetTopic(ti){pool(ti).forEach(c=>{delete S.w[c.key];});dropWal(ti);save();swOpen=null;SFX.swish();buzz(10);renderHome();}
 $('modeW').onclick=()=>{if(S.mode!=='w')SFX.tap();S.mode='w';save();renderHome();};
 $('modeP').onclick=()=>{if(S.mode!=='p')SFX.tap();S.mode='p';save();renderHome();};
 
@@ -2457,7 +2459,7 @@ $('revBtn').onclick=startReview;
 let armT=null;
 $('resetBtn').onclick=()=>{const b=$('resetBtn');
   if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Точно сбросить? Нажми ещё раз';clearTimeout(armT);armT=setTimeout(()=>{b.classList.remove('arm');b.textContent='Сбросить прогресс';},3500);return;}
-  clearTimeout(armT);S.w={};save();b.classList.remove('arm');b.textContent='Сбросить прогресс';renderHome();};
+  clearTimeout(armT);S.w={};S.wal={};save();b.classList.remove('arm');b.textContent='Сбросить прогресс';renderHome();};
 
 function startTopic(ti){const items=pool(ti);start(T[ti].ru,shuffle(items.filter(c=>!known(c))).concat(shuffle(items.filter(known))),false,TOPIC_HUE[T[ti].id]);}
 function startMix(){const all=ALL();
@@ -2998,7 +3000,7 @@ function sideConfetti(hue){
 
 
 /* ---------- self-update: compare the running version with the one on the site; reload past the cache when it changed ---------- */
-const APP_VER='20261130145749';
+const APP_VER='20261130145750';
 (function(){
   let lastCheck=0;
   async function check(){
