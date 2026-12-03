@@ -3040,6 +3040,8 @@ function finish(){stopEx();RUN.stop();
   const xp=c=>typeof EXPICS!=='undefined'&&EXPICS[c.key]&&EXPICS[c.key][0];
   let winPic=null;try{const ids=[...new Set(it.map(x=>T[x.c.ti].id))];if(ids.length===1&&typeof TOPIC_PIC!=='undefined'&&TOPIC_PIC[ids[0]])winPic=TOPIC_PIC[ids[0]];
     if(!winPic){const ok=it.map(x=>xp(x.c)).filter(Boolean);if(ok.length)winPic=ok[Math.floor(Math.random()*ok.length)];}}catch(e){}
+  /* after a word deck: offer the phrases of the same topic(s) right away */
+  const phTis=cards.some(c=>c.ph)?[]:[...new Set(cards.map(c=>c.ti))].filter(ti=>T[ti].phr&&T[ti].phr.length);
   $('doneIn').innerHTML=`
     <div class="whead">
       <img class="wcat${winPic?' pic':''}" alt="" src="${winPic||'atlas/win.png'}">
@@ -3055,6 +3057,7 @@ function finish(){stopEx();RUN.stop();
     <div class="dact">
       ${hard.length?`<button class="btn primary bub" ${D(d+=180)} id="dHard">Прогнать трудные ещё раз</button>`:''}
       <button class="btn${hard.length?'':' primary'} bub" ${D(d+=110)} id="dAgain">Ещё раз всю колоду</button>
+      ${phTis.length?`<button class="btn bub" ${D(d+=110)} id="dPhr">${phTis.length===1?'Фразы этой темы':'Фразы по этим темам'}</button>`:''}
       <button class="btn bub" ${D(d+=110)} id="dHome">К темам</button>
     </div>`;
   show('done');
@@ -3066,6 +3069,10 @@ function finish(){stopEx();RUN.stop();
   $('doneIn').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>SFX.tap()));
   const h=$('dHard');if(h)h.onclick=()=>start('Трудные: '+title,shuffle(hard.map(x=>x.c)),mixed,hue);
   $('dAgain').onclick=()=>start(title,shuffle(cards),mixed,hue);
+  const p=$('dPhr');if(p)p.onclick=()=>{S.mode='p';save();
+    if(phTis.length===1&&!mixed){startTopic(phTis[0]);return;}
+    const all=phTis.flatMap(ti=>T[ti].phr);
+    start('Фразы: '+title,shuffle(all.filter(c=>!known(c))).concat(shuffle(all.filter(known))).slice(0,Math.max(MIX,8)),true,hue);};
   $('dHome').onclick=()=>{RUN.clear();ses=null;renderHome();show('home');};
 }
 
